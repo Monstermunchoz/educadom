@@ -30,11 +30,6 @@ h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:400;line-height:1.1
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,30px);margin-top:1.6em}
 a{color:inherit}p{margin:0 0 1em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.top{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--sunink)}
-.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
-.logo{font-family:Outfit,system-ui,sans-serif;font-size:21px;text-decoration:none;margin-right:auto;line-height:1.1}
-.logo small{display:block;font:500 13px Inter,system-ui,sans-serif;opacity:.8}
-.top nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:16px}.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 
 .btn{font:600 16px Inter,system-ui,sans-serif;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
 .head{background:var(--sun);color:var(--sunink);padding:40px 0 48px}
@@ -87,32 +82,11 @@ article h1,article>h2{text-align:left}
 .cta{text-align:center;justify-content:center;flex-direction:column}
 footer{text-align:center}footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 80px}footer .by{flex-basis:100%;justify-content:center;gap:8px 30px}
 .plans{text-align:center}.tpage>h2,.tpage .faq h2{text-align:center}.plan ul{text-align:left;display:inline-block}
-.top nav a{position:relative;text-decoration:none!important}.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}.top nav a:hover::after,.top nav a[aria-current]::after{transform:scaleX(1)}
 footer{background:var(--tint);color:var(--ink)}footer .by{border-top-color:var(--line)!important}
 .cta{background:#fdf3cf;color:var(--ink)}.cta .btn{background:var(--ink);color:#fff}
 .plan.main{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.tarifs div{background:var(--sun);color:var(--sunink)}
-.burger{display:none;background:transparent;border:0;color:var(--sunink);width:44px;height:44px;padding:0;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
-.burger i{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s}
-.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.top.open .burger i:nth-child(2){opacity:0}.top.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.top nav .mob{display:none}
-@media(max-width:860px){.top .wrap{flex-wrap:nowrap;position:relative}.burger{display:flex}
-.top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--sun);padding:6px 20px 18px;box-shadow:0 20px 30px -20px rgba(20,22,42,.4);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
-.top.open nav{clip-path:inset(0 0 -40px 0);visibility:visible}
-.top nav a{padding:13px 0;font-size:18px;border-bottom:1px solid color-mix(in srgb,var(--sunink) 15%,transparent)}.top nav a::after{display:none}
-.top nav .mob{display:block;border-bottom:0;font-weight:600}}
-@media(max-width:380px){.logo{font-size:18px}.logo small{font-size:12px}}
 /* refonte 2026 : cobalt, pastels, Outfit */
 h1,h2,h3{font-weight:600;letter-spacing:-.025em}
-.top{background:rgba(255,255,255,.85);color:var(--ink);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
-.top .wrap{min-height:74px}
-.logo{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.02em}.logo b{font-weight:600}
-.logo small{color:var(--mute);opacity:1;font-weight:400}
-.mark{flex:none;width:42px;height:42px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 17px Outfit,sans-serif;position:relative;overflow:hidden}
-.mark::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--peach);right:-7px;bottom:-7px}
-.mark span{position:relative;z-index:1}
-.top nav{gap:4px;font-size:15px}.top nav a{padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}.top nav a::after{display:none}
-.top nav a:hover,.top nav a[aria-current]{background:var(--brand-l);color:var(--brand)}
-.burger{color:var(--ink);background:var(--tint)}
 .btn{background:var(--brand);color:#fff;transition:background .2s,transform .2s}.btn:hover{background:var(--brand-d);transform:translateY(-2px)}
 .head{background:linear-gradient(180deg,var(--tint),#fff);color:var(--ink);padding:56px 0 52px}
 .head p{color:var(--mute)}
@@ -136,14 +110,48 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .faq details{border-top:1px solid var(--line)}.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
 footer{background:var(--tint);color:var(--ink)}footer a{text-decoration:none}footer a:hover{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand)}
-@media(max-width:860px){
-.top.open{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
-.top nav{height:calc(100vh - 100%);height:calc(100dvh - 100%);background:#fff;padding:22px 20px calc(28px + env(safe-area-inset-bottom));box-shadow:none;border-top:1px solid var(--line);clip-path:none!important;opacity:0;transition:opacity .3s,visibility .3s;overflow-y:auto}
-.top.open nav{opacity:1}
-.top nav a{border-radius:0;border-bottom:1px solid var(--line);font:600 26px Outfit,sans-serif;letter-spacing:-.02em;padding:16px 6px}.top nav a:hover{background:transparent}
-.top nav .mob{margin-top:auto;background:var(--brand);color:#fff!important;text-align:center;border:0;border-radius:16px;font:600 18px Inter,sans-serif;padding:18px}
-body.menu{overflow:hidden}}
-@media(max-width:380px){.logo{font-size:18px}}
+/* ---------- En-tête ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 1px 0 var(--line),0 10px 30px -20px rgba(22,34,74,.35)}
+.top .wrap{display:flex;align-items:center;gap:22px;min-height:74px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;line-height:1.15}
+.logo b{display:block;font:600 20px Outfit,sans-serif;letter-spacing:-.02em}
+.logo small{display:block;font-size:13px;color:var(--mute)}
+.top nav{display:flex;gap:4px;font-weight:500;font-size:15px}
+.top nav a{text-decoration:none;padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}
+.top nav a:hover{background:var(--sky);color:var(--brand)}
+.top .acc .btn{min-height:42px;padding:9px 18px;font-size:15px}
+.top nav .mob{display:none}
+.burger{display:none;background:var(--sky);color:var(--ink);width:46px;height:46px;padding:0;border-radius:14px;flex-direction:column;gap:5px}
+.burger:hover{background:var(--brand-l)!important}
+.burger i{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
+.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.top.open .burger i:nth-child(2){opacity:0}.top.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:940px){
+ .burger{display:flex}.top .acc{display:none}
+ .top .wrap{position:relative}
+ .top nav{position:absolute;left:0;right:0;top:100%;height:calc(100vh - 100%);height:calc(100dvh - 100%);flex-direction:column;justify-content:flex-start;gap:4px;background:#fff;padding:22px 20px calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+ .top.open{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .top.open nav{opacity:1;visibility:visible}
+ .top nav a{padding:16px 6px;font:600 26px Outfit,sans-serif;letter-spacing:-.02em;border-radius:0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease),color .2s}
+ .top nav a:hover{background:transparent;color:var(--brand)}
+ .top.open nav a{opacity:1;transform:none}
+ .top.open nav a:nth-child(2){transition-delay:.04s}.top.open nav a:nth-child(3){transition-delay:.08s}.top.open nav a:nth-child(4){transition-delay:.12s}.top.open nav a:nth-child(5){transition-delay:.16s}.top.open nav a:nth-child(6){transition-delay:.2s}.top.open nav a:nth-child(7){transition-delay:.24s}
+ body.menu{overflow:hidden}
+ .top nav .mob{display:block;background:var(--brand);color:#fff;text-align:center;margin-top:auto;border:0;border-radius:16px;font:600 18px Inter,sans-serif;padding:18px}
+ .top nav .mob:hover{background:var(--brand-d);color:#fff}
+}
+@media(max-width:380px){.logo b{font-size:18px}.logo small{font-size:12px}}
+
+
+:root{--ease:cubic-bezier(.22,.8,.24,1);--sky:#f3f6ff}
+.top .btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:999px}
+.top .btn.alt:hover{background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);transform:none}
+.burger{border:0;cursor:pointer;align-items:center;justify-content:center}
+.top nav a[aria-current]{color:var(--brand)}
+.top .wrap{max-width:1200px;padding:0 clamp(18px,4vw,32px)}
+.top nav a{font-size:15px;font-weight:500}
+@media(max-width:940px){.top nav a{font:600 26px Outfit,sans-serif}.top nav .mob{font:600 18px Inter,sans-serif}}
+@media(min-width:941px){.top nav a[aria-current]{background:var(--brand-l)}}
 """
 
 FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
@@ -152,9 +160,11 @@ FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="fo
 <style>@font-face{{font-family:Outfit;src:url({pre}fonts/outfit.woff2) format("woff2");font-weight:500 700;font-display:swap}}@font-face{{font-family:Inter;src:url({pre}fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style>'''
 
 def header(cur, pre="../", here=""):
+    cu=lambda x:' aria-current="page"' if x else ''
     return f'''<header class="top"><div class="wrap">
 <a class="logo" href="{pre}index.html#accueil"><span><b>{NOM}</b><small>{METIER}</small></span></a>
-<nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}tarifs.html"{' aria-current="page"' if here=="tarifs" else ''}>Tarifs</a><a href="{pre}blog/index.html"{' aria-current="page"' if cur else ''}>Blog</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
+<nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}index.html#qui">Qui suis-je</a><a href="{pre}tarifs.html"{cu(here=="tarifs")}>Tarifs</a><a href="{pre}blog/index.html"{cu(cur)}>Blog</a><a href="{pre}index.html#faq">Questions</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
+<div class="acc"><a class="btn alt" href="{pre}index.html#client">Espace client</a></div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>'''
 
@@ -193,7 +203,7 @@ def page(title, desc, path, body, ld, cur=False, search="", pre="../", here=""):
 {header(cur, pre, here)}
 {body}
 {footer(pre)}
-<script>{{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{{const o=t.classList.toggle('open');document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}})}}</script>
+<script>{{const t=document.querySelector('.top'),b=t.querySelector('.burger');const set=o=>{{t.classList.toggle('open',o);document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}};b.addEventListener('click',()=>set(!t.classList.contains('open')));t.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>set(false)));const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{{passive:true}});f()}}</script>
 </body>
 </html>'''
 

@@ -27,7 +27,8 @@
 <body>
 <header class="top"><div class="wrap">
 <a class="logo" href="../index.html#accueil"><span><b>Sophie Houriez</b><small>Éducatrice spécialisée libérale</small></span></a>
-<nav aria-label="Navigation principale" id="mnav"><a href="../index.html#accompagnements">Accompagnements</a><a href="../tarifs.html">Tarifs</a><a href="../blog/index.html">Blog</a><a href="../index.html#contact">Contact</a><a class="mob" href="../index.html#client">Espace client</a></nav>
+<nav aria-label="Navigation principale" id="mnav"><a href="../index.html#accompagnements">Accompagnements</a><a href="../index.html#qui">Qui suis-je</a><a href="../tarifs.html">Tarifs</a><a href="../blog/index.html">Blog</a><a href="../index.html#faq">Questions</a><a href="../index.html#contact">Contact</a><a class="mob" href="../index.html#client">Espace client</a></nav>
+<div class="acc"><a class="btn alt" href="../index.html#client">Espace client</a></div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>
 <section class="head"><div class="wrap" style="max-width:780px">
@@ -65,6 +66,6 @@
 <div><b>Accès</b><br><a href="../index.html#client">Espace client</a><br><a href="../index.html#mentions">Mentions légales</a><br><a href="../index.html#pro">Tableau de bord de Sophie (provisoire)</a></div>
 <div class="by"><span>© 2026 Sophie Houriez</span><span>Créé par <b>404 Agency</b></span></div>
 </div></footer>
-<script>{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{const o=t.classList.toggle('open');document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')})}</script>
+<script>{const t=document.querySelector('.top'),b=t.querySelector('.burger');const set=o=>{t.classList.toggle('open',o);document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};b.addEventListener('click',()=>set(!t.classList.contains('open')));t.querySelectorAll('#mnav a').forEach(a=>a.addEventListener('click',()=>set(false)));const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f()}</script>
 </body>
 </html>
