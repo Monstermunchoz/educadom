@@ -414,7 +414,7 @@ async function pdfDoc(kind,d){
  const isF=kind==='facture',cesu=isF&&d.type==='cesu',c=d.c?cl(d.c):null;
  const doc=new J({unit:'mm',format:'a4'});const W=210,M=18;
  const B=[47,75,224],INK=[22,34,74],MU=[86,96,127],LN=[227,232,244],SKY=[243,246,255],PE=[255,138,101];
- const T=(t,x,y,o)=>doc.text(String(t),x,y,o);
+ const T=(t,x,y,o)=>doc.text(Array.isArray(t)?t:String(t),x,y,o);
  doc.setFillColor(...B);doc.rect(0,0,W,4,'F');doc.setFillColor(...PE);doc.rect(W-40,0,40,4,'F');
  doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.setFontSize(14);T(fullName(),M,21);
 
@@ -448,18 +448,15 @@ async function pdfDoc(kind,d){
  // total
  doc.setFillColor(...INK);doc.roundedRect(W-M-78,y,78,13,3,3,'F');doc.setTextColor(255,255,255);doc.setFontSize(9.5);
  T(cesu?'Salaire net à déclarer':'Total à payer',W-M-74,y+8.3);doc.setFont('helvetica','bold');doc.setFontSize(13);T(pe(tot(d)),W-M-4,y+8.6,{align:'right'});
- y+=21;doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MU);
+ if(isF&&d.statut==='payee'){const sx=M,sy=y;doc.setDrawColor(23,112,77);doc.setLineWidth(.9);doc.setTextColor(23,112,77);
+  doc.roundedRect(sx,sy,64,17,3,3,'S');doc.setFont('helvetica','bold');doc.setFontSize(15);T('ACQUITTÉE',sx+32,sy+8,{align:'center'});
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);T('le '+fdate(d.paidD||d.d)+(d.paidM?', par '+d.paidM.toLowerCase():''),sx+32,sy+13.5,{align:'center'});doc.setLineWidth(.2)}
+ y+=(isF&&d.statut==='payee')?25:21;doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...MU);
  const notes=[];if(d.note)notes.push(d.note);
  notes.push(cesu?'Ce relevé n\'est pas une facture : déclarez ces heures et ce salaire net sur cesu.urssaf.fr. L\'Urssaf prélève les cotisations et délivre l\'attestation fiscale.':'TVA non applicable, article 293 B du CGI.');
  if(isF&&!cesu)notes.push('Paiement à réception. En cas de retard de paiement, indemnité forfaitaire pour frais de recouvrement de 40 € (art. D441-5 du Code de commerce).');
  notes.forEach(n=>{const t=doc.splitTextToSize(n,W-2*M);doc.setTextColor(...(n===d.note?INK:MU));T(t,M,y);y+=t.length*4+2});
  if(!isF){y+=4;doc.setDrawColor(201,209,232);doc.setLineDashPattern([1.5,1.5],0);doc.roundedRect(W-M-90,y,90,30,3,3,'S');doc.setLineDashPattern([],0);doc.setTextColor(...MU);T('Bon pour accord. Date et signature :',W-M-86,y+6)}
- if(isF&&d.statut==='payee'){
-  doc.saveGraphicsState&&doc.saveGraphicsState();
-  const sx=W-M-62,sy=104;doc.setDrawColor(23,112,77);doc.setLineWidth(.9);doc.setTextColor(23,112,77);
-  doc.roundedRect(sx,sy,62,19,3,3,'S');doc.setFont('helvetica','bold');doc.setFontSize(16);T('ACQUITTÉE',sx+31,sy+9,{align:'center'});
-  doc.setFont('helvetica','normal');doc.setFontSize(8.5);T('le '+fdate(d.paidD||d.d)+(d.paidM?', par '+d.paidM.toLowerCase():''),sx+31,sy+15,{align:'center'});doc.setLineWidth(.2);
- }
  // pied
  doc.setDrawColor(...LN);doc.line(M,282,W-M,282);doc.setFontSize(7.5);doc.setTextColor(...MU);
  T(fullName()+', éducatrice spécialisée libérale  ·  '+CONFIG.siret+'  ·  '+CONFIG.mail,W/2,287,{align:'center'});
