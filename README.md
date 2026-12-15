@@ -36,6 +36,6 @@ python3 tools/blog/build.py .
 
 **Nom de domaine** : remplacer `https://www.sophie-houriez.fr` (provisoire) dans `tools/blog/build.py`, `index.html` et `llms.txt`, puis régénérer.
 
-En haut du script d'`index.html`, l'objet `CONFIG` : nom, secteur, téléphone, e-mail, SIRET, adresse, tarifs. La photo provisoire est un SVG dans la section « Qui suis-je », à remplacer par `<img src="photo.jpg" alt="Portrait de Sophie Houriez">`.
+En haut du script d'`index.html`, l'objet `CONFIG` : nom, secteur, téléphone, e-mail, SIRET, adresse, tarifs. La photo de Sophie est dans `img/sophie.jpg` (recadrée et retouchée).
 
 Créé par 404 Agency.
