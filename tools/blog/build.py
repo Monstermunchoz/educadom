@@ -162,6 +162,9 @@ FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="fo
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4be0'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='white'%3ESH%3C/text%3E%3C/svg%3E">
 <style>@font-face{{font-family:Outfit;src:url({pre}fonts/outfit.woff2) format("woff2");font-weight:500 700;font-display:swap}}@font-face{{font-family:Inter;src:url({pre}fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style>'''
 
+import hashlib
+CSSV=hashlib.md5(CSS.encode()).hexdigest()[:8]
+
 def header(cur, pre="../", here=""):
     cu=lambda x:' aria-current="page"' if x else ''
     return f'''<header class="top"><div class="wrap">
@@ -199,7 +202,7 @@ def page(title, desc, path, body, ld, cur=False, search="", pre="../", here=""):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="geo.region" content="FR-30"><meta name="geo.placename" content="Bagnols-sur-Cèze">
 {FONTS.format(pre=pre)}
-<link rel="stylesheet" href="{pre}blog/blog.css">
+<link rel="stylesheet" href="{pre}blog/blog.css?v={CSSV}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
