@@ -93,7 +93,7 @@ const saveSess=()=>{try{sessionStorage.setItem('educ-sess',JSON.stringify(sess))
 
 /* ---- Routage ---- */
 const views=['site','mentions','login','pro','client'];
-const show=v=>views.forEach(x=>$('#v-'+x).hidden=x!==v);
+const show=v=>{views.forEach(x=>$('#v-'+x).hidden=x!==v);document.body.dataset.v=v};
 let loginFor='pro';
 function route(){
  const h=location.hash.slice(1);
@@ -108,16 +108,16 @@ function showLogin(){
  show('login');
  const isC=loginFor==='client';
  $('#l-title').textContent=isC?'Espace client':'Espace professionnel';
- $('#l-sub').textContent='Aperçu de démonstration : le mot de passe est « '+(isC?CONFIG.mdpClient:CONFIG.mdpPro)+' ».';
+ $('#l-sub').textContent=isC?'Compte de démonstration : identifiant « demo@educadom.fr », mot de passe « demo ».':'Aperçu de démonstration : le mot de passe est « '+CONFIG.mdpPro+' ».';
  $('#l-client').hidden=!isC;
- if(isC)$('#l-who').innerHTML=S.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
+
  $('#l-pw').value='';$('#l-err').hidden=true;
 }
 $('#f-login').addEventListener('submit',e=>{
  e.preventDefault();
  const pw=$('#l-pw').value.trim();
  if(loginFor==='pro'){if(pw!==CONFIG.mdpPro){$('#l-err').hidden=false;return}sess.pro=true}
- else{if(pw!==CONFIG.mdpClient){$('#l-err').hidden=false;return}sess.client=$('#l-who').value}
+ else{if(pw!==CONFIG.mdpClient||$('#l-mail').value.trim().toLowerCase()!=='demo@educadom.fr'){$('#l-err').hidden=false;return}sess.client='c1'}
  saveSess();route();
 });
 $$('[data-out]').forEach(b=>b.addEventListener('click',()=>{sess={pro:false,client:null};saveSess();location.hash='accueil'}));
@@ -127,18 +127,26 @@ window.addEventListener('hashchange',route);
 const FC=$('#f-contact'),steps=[...FC.querySelectorAll('fieldset')];let st=0;
 function goStep(n){st=n;steps.forEach((f,i)=>f.hidden=i!==n);
  $('#f-bar').style.width=((n+1)/steps.length*100)+'%';
+ $$('.stepper li').forEach((l,i)=>l.classList.toggle('on',i<=n));
  $('#f-stepn').textContent='Étape '+(n+1)+' sur '+steps.length+' : '+steps[n].dataset.step;
  $('#f-prev').hidden=n===0;$('#f-next').hidden=n===steps.length-1;$('#f-send').hidden=n!==steps.length-1;$('#f-err').hidden=true}
 function okStep(){let ok=true;steps[st].querySelectorAll('[required]').forEach(i=>{
  const bad=i.type==='checkbox'?!i.checked:i.type==='email'?!/\S+@\S+\.\S+/.test(i.value):!i.value.trim();
  i.classList.toggle('bad',bad);if(bad)ok=false});$('#f-err').hidden=ok;return ok}
-$('#f-next').addEventListener('click',()=>{if(okStep()){goStep(st+1);$('#contact').scrollIntoView()}});
-$('#f-prev').addEventListener('click',()=>goStep(st-1));
+const mob=()=>matchMedia('(max-width:700px)').matches;
+const top0=()=>{if(mob())FC.scrollTo({top:0,behavior:'smooth'});else FC.scrollIntoView({behavior:'smooth',block:'start'})};
+$('#f-next').addEventListener('click',()=>{if(okStep()){goStep(st+1);top0()}});
+$('#f-prev').addEventListener('click',()=>{goStep(st-1);top0()});
+{const open=()=>{document.body.classList.add('sheet');setTimeout(()=>FC.querySelector('input:checked,input')?.focus({preventScroll:true}),450)},close=()=>document.body.classList.remove('sheet');
+ $$('[data-sheet]').forEach(b=>b.addEventListener('click',open));
+ $$('[data-close-sheet]').forEach(b=>b.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#contact"]');if(a&&mob()&&!$('#v-site').hidden){e.preventDefault();open()}});}
 goStep(0);
 FC.addEventListener('submit',e=>{
  e.preventDefault();if(!okStep())return;
  const fd=new FormData(FC),g=k=>(fd.get(k)||'').toString().trim(),ga=k=>fd.getAll(k).map(String);
- const x={};['lien','bPrenom','bAge','mdph','protection','vie','commune','pros','demarches','freq','heures','debut','source'].forEach(k=>x[k]=g(k));
+ const x={};['pour','lien','bPrenom','bAge','mdph','protection','vie','commune','pros','demarches','freq','heures','debut','source'].forEach(k=>x[k]=g(k));
  ['rappel','situation','aide','jours','creneaux','aides'].forEach(k=>x[k]=ga(k));
  S.demandes.unshift({id:uid(),d:stamp(),nom:g('prenom')+' '+g('nom'),email:g('email'),tel:g('tel'),mode:g('mode'),msg:g('message'),statut:'nouvelle',x});
  save();FC.reset();goStep(0);$('#f-ok').hidden=false;
@@ -180,7 +188,7 @@ function viewDem(id){
  const d=S.demandes.find(d=>d.id===id),x=X(d);
  const dl=rows=>`<dl class="dl">${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
  openDlg(`<h2>Demande de ${esc(d.nom)}</h2><p class="demo">Reçue ${esc(fstamp(d.d))} par le formulaire du site</p>
- <h3>Le demandeur</h3>${dl([['Nom',d.nom],['Lien',x.lien],['Téléphone',d.tel],['E-mail',d.email],['Rappeler plutôt',list(x.rappel)],['Nous a connue par',x.source]])}
+ <h3>Le demandeur</h3>${dl([['Demande pour',x.pour],['Nom',d.nom],['Lien',x.lien],['Téléphone',d.tel],['E-mail',d.email],['Rappeler plutôt',list(x.rappel)],['Nous a connue par',x.source]])}
  <h3>La personne accompagnée</h3>${dl([['Prénom',x.bPrenom],['Âge',x.bAge?x.bAge+' ans':''],['Situation',list(x.situation)],['Notification MDPH',x.mdph],['Protection',x.protection],['Lieu de vie',x.vie],['Commune',x.commune],['Autres intervenants',x.pros]])}
  <h3>Le besoin</h3>${dl([['Type d\'aide',list(x.aide)],['Démarches',x.demarches],['Fréquence',x.freq],['Heures par semaine',x.heures?x.heures+' h':''],['Jours possibles',list(x.jours)],['Moments',list(x.creneaux)],['Début souhaité',x.debut]])}
  <h3>Financement</h3>${dl([['Règlement envisagé',modeLbl(d.mode)],['Aides perçues',list(x.aides)]])}
@@ -373,7 +381,7 @@ route();
 {const t=$('.top');const f=()=>t.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f()}
 try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
  [...document.querySelectorAll('.grid3,.tags')].forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i*90)+'ms'));
- $$('.bcard,.svc,.who>div,.contact>*,.faq details,.quote blockquote,.who-sig').forEach(el=>{el.classList.add('rv');io.observe(el)});
+ $$('.bcard,.svc,.about .ph,.about .txt,.pc,.faq details,.quote figure').forEach(el=>{el.classList.add('rv');io.observe(el)});
  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.3});
  $$('.steps,.hv').forEach(el=>io2.observe(el))}catch(e){$$('.steps,.hv').forEach(el=>el.classList.add('in'))}
 {const m=$('#mcta'),h=$('.hero'),c=$('#contact');let a=false,b=false;const u=()=>m.classList.toggle('on',a&&!b&&!$('#v-site').hidden);

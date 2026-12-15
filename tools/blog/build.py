@@ -22,17 +22,17 @@ def fdate(d):
 def words(a):
     return len(re.sub("<[^>]+>", " ", a["corps"] + a["enbref"]).split())
 
-CSS = r""":root{color-scheme:light;--bg:#fff;--ink:#1f2340;--mute:#5b5f7a;--sun:#f6c945;--sunink:#1f2340;--coral:#c03a1f;--tint:#eef0fb;--line:#dcdfee;--card:#fff}
+CSS = r""":root{color-scheme:light;--bg:#fff;--ink:#16224a;--mute:#56607f;--sun:#2f4be0;--sunink:#fff;--coral:#b83e24;--tint:#f3f6ff;--line:#e3e8f4;--card:#fff;--brand:#2f4be0;--brand-d:#2338b8;--brand-l:#e9edff;--peach:#ff8a65;--peach-l:#ffe8df;--mint:#d4f2e5;--mint-d:#17704d;--lilac:#ebe6ff;--lilac-d:#5b47c9}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .5em}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:400;line-height:1.12;margin:0 0 .5em}
 h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,30px);margin-top:1.6em}
 a{color:inherit}p{margin:0 0 1em}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .top{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--sunink)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
-.logo{font-family:Fraunces,Georgia,serif;font-size:21px;text-decoration:none;margin-right:auto;line-height:1.1}
+.logo{font-family:Outfit,system-ui,sans-serif;font-size:21px;text-decoration:none;margin-right:auto;line-height:1.1}
 .logo small{display:block;font:500 13px Inter,system-ui,sans-serif;opacity:.8}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:16px}.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 
@@ -52,12 +52,12 @@ a{color:inherit}p{margin:0 0 1em}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 article{max-width:740px;margin:0 auto;padding:44px 20px 20px}
 .bref{background:var(--tint);border-radius:18px;padding:22px 24px;margin:0 0 28px;font-size:18px}
-.bref b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:20px;margin-bottom:6px}
+.bref b{display:block;font-family:Outfit,system-ui,sans-serif;font-weight:400;font-size:20px;margin-bottom:6px}
 article ul,article ol{padding-left:1.2em}article li{margin-bottom:6px}
 .tarifs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 22px}
 .tarifs div{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 20px;font-size:15px}
 .tarifs div+div{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.tarifs b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:34px;line-height:1.1}
+.tarifs b{display:block;font-family:Outfit,system-ui,sans-serif;font-weight:400;font-size:34px;line-height:1.1}
 .local{border-left:4px solid var(--coral);padding:4px 0 4px 18px;margin:30px 0;color:var(--mute);font-size:16px}
 .faq details{border-top:1px solid var(--line);padding:14px 0}.faq summary{font-weight:600;cursor:pointer}
 .faq details p{margin:8px 0 0;color:var(--mute)}
@@ -69,7 +69,7 @@ article ul,article ol{padding-left:1.2em}article li{margin-bottom:6px}
 .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:0 0 10px}
 .plan{border:1.5px solid var(--line);border-radius:22px;padding:28px;background:var(--card)}
 .plan.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.plan span{font-weight:600}.plan b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:60px;line-height:1;margin-top:12px}
+.plan span{font-weight:600}.plan b{display:block;font-family:Outfit,system-ui,sans-serif;font-weight:400;font-size:60px;line-height:1;margin-top:12px}
 .plan small{font-size:15px;opacity:.8}.plan ul{margin:18px 0 0;padding-left:1.1em;font-size:16px}
 .aides{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:20px}
 .aides div{background:var(--tint);border-radius:16px;padding:18px;font-size:15.5px}.aides b{display:block;margin-bottom:4px}
@@ -101,16 +101,53 @@ footer{background:var(--tint);color:var(--ink)}footer .by{border-top-color:var(-
 .top nav a{padding:13px 0;font-size:18px;border-bottom:1px solid color-mix(in srgb,var(--sunink) 15%,transparent)}.top nav a::after{display:none}
 .top nav .mob{display:block;border-bottom:0;font-weight:600}}
 @media(max-width:380px){.logo{font-size:18px}.logo small{font-size:12px}}
+/* refonte 2026 : cobalt, pastels, Outfit */
+h1,h2,h3{font-weight:600;letter-spacing:-.025em}
+.top{background:rgba(255,255,255,.85);color:var(--ink);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{min-height:74px}
+.logo{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.logo small{color:var(--mute);opacity:1;font-weight:400}
+.mark{flex:none;width:42px;height:42px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 17px Outfit,sans-serif;position:relative;overflow:hidden}
+.mark::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--peach);right:-7px;bottom:-7px}
+.mark span{position:relative;z-index:1}
+.top nav{gap:4px;font-size:15px}.top nav a{padding:9px 13px;border-radius:999px;transition:background .2s,color .2s}.top nav a::after{display:none}
+.top nav a:hover,.top nav a[aria-current]{background:var(--brand-l);color:var(--brand)}
+.burger{color:var(--ink);background:var(--tint)}
+.btn{background:var(--brand);color:#fff;transition:background .2s,transform .2s}.btn:hover{background:var(--brand-d);transform:translateY(-2px)}
+.head{background:linear-gradient(180deg,var(--tint),#fff);color:var(--ink);padding:56px 0 52px}
+.head p{color:var(--mute)}
+.card{border:1px solid var(--line);border-radius:22px;text-align:center;align-items:center;padding:28px 24px;box-shadow:0 1px 2px rgba(22,34,74,.04);transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--brand-l);box-shadow:0 24px 40px -24px rgba(47,75,224,.35)}
+.cat{display:inline-block;background:var(--brand-l);color:var(--brand);border-radius:999px;padding:4px 12px;font-size:12.5px}
+.grid .card:nth-child(3n+2) .cat{background:var(--mint);color:var(--mint-d)}.grid .card:nth-child(3n) .cat{background:var(--peach-l);color:var(--coral)}
+.card .more{color:var(--brand)}
+.filters button{border:1px solid var(--line);transition:background .2s,color .2s}.filters button:hover{border-color:var(--brand);color:var(--brand)}
+.filters button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.bref{background:var(--brand-l);border-left:0}
+.bref b{color:var(--brand);font-weight:600}
+.local{border-left-color:var(--peach)}
+.cta{background:var(--brand);color:#fff;border-radius:26px}.cta p{opacity:.9}.cta .btn{background:#fff;color:var(--brand)}.cta .btn:hover{background:var(--brand-l)}
+.related a:hover{color:var(--brand)}
+.plan{border:1px solid var(--line);border-radius:26px}.plan b{font-weight:600;letter-spacing:-.03em}
+.plan.main{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tarifs div{background:var(--brand);color:#fff;border-radius:18px}.tarifs b{font-weight:600}
+.aides div{background:var(--tint);border:1px solid var(--line)}
+.aides div:nth-child(3n+1){background:var(--mint);border-color:transparent}.aides div:nth-child(3n+2){background:var(--lilac);border-color:transparent}.aides div:nth-child(3n){background:var(--peach-l);border-color:transparent}
+.faq details{border-top:1px solid var(--line)}.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
+footer{background:var(--tint);color:var(--ink)}footer a{text-decoration:none}footer a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand)}
+@media(max-width:860px){.top nav{background:#fff;border-radius:0 0 22px 22px}.top nav a{border-radius:0;border-bottom:1px solid var(--line)}.top nav a:hover{background:transparent}}
+@media(max-width:380px){.logo small{display:none}}
 """
 
-FONTS = '''<link rel="preload" href="{pre}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{pre}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6c945'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%231f2340'%3ESH%3C/text%3E%3C/svg%3E">
-<style>@font-face{{font-family:Fraunces;src:url({pre}fonts/fraunces.woff2) format("woff2");font-weight:500 600;font-display:swap}}@font-face{{font-family:Inter;src:url({pre}fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style>'''
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f4be0'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='white'%3ESH%3C/text%3E%3C/svg%3E">
+<style>@font-face{{font-family:Outfit;src:url({pre}fonts/outfit.woff2) format("woff2");font-weight:500 700;font-display:swap}}@font-face{{font-family:Inter;src:url({pre}fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style>'''
 
 def header(cur, pre="../", here=""):
     return f'''<header class="top"><div class="wrap">
-<a class="logo" href="{pre}index.html#accueil">{NOM}<small>{METIER}</small></a>
+<a class="logo" href="{pre}index.html#accueil"><span class="mark" aria-hidden="true"><span>SH</span></span><span>{NOM}<small>{METIER}</small></span></a>
 <nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}tarifs.html"{' aria-current="page"' if here=="tarifs" else ''}>Tarifs</a><a href="{pre}blog/index.html"{' aria-current="page"' if cur else ''}>Blog</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>'''
@@ -118,7 +155,7 @@ def header(cur, pre="../", here=""):
 def footer(pre='../'): return f'''<footer><div class="wrap">
 <div><b>{NOM}</b><br>{METIER}, diplômée d'État<br>{SECTEUR}</div>
 <div><b>Le site</b><br><a href="{pre}index.html#accueil">Accueil</a><br><a href="{pre}tarifs.html">Tarifs</a><br><a href="{pre}blog/index.html">Blog</a><br><a href="{pre}index.html#contact">Faire une demande</a></div>
-<div><b>Accès</b><br><a href="{pre}index.html#client">Espace client</a><br><a href="{pre}index.html#mentions">Mentions légales</a></div>
+<div><b>Accès</b><br><a href="{pre}index.html#client">Espace client</a><br><a href="{pre}index.html#mentions">Mentions légales</a><br><a href="{pre}index.html#pro">Tableau de bord de Sophie (provisoire)</a></div>
 <div class="by"><span>© 2026 {NOM}</span><span>Créé par <b>404 Agency</b></span></div>
 </div></footer>'''
 
