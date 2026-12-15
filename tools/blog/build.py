@@ -22,8 +22,8 @@ def fdate(d):
 def words(a):
     return len(re.sub("<[^>]+>", " ", a["corps"] + a["enbref"]).split())
 
-CSS = r""":root{color-scheme:light dark;--bg:light-dark(#fff,#14162a);--ink:light-dark(#1f2340,#eef0fb);--mute:light-dark(#5b5f7a,#aab0d0);--sun:light-dark(#f6c945,#2a2f66);--sunink:light-dark(#1f2340,#fbe7a6);--coral:light-dark(#d9482f,#ff8a6e);--tint:light-dark(#eef0fb,#1c1f3a);--line:light-dark(#dcdfee,#2f3358);--card:light-dark(#fff,#1a1d36)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+CSS = r""":root{color-scheme:light;--bg:#fff;--ink:#1f2340;--mute:#5b5f7a;--sun:#f6c945;--sunink:#1f2340;--coral:#d9482f;--tint:#eef0fb;--line:#dcdfee;--card:#fff}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.12;margin:0 0 .5em}
@@ -88,6 +88,9 @@ article h1,article>h2{text-align:left}
 footer{text-align:center}footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 80px}footer .by{flex-basis:100%;justify-content:center;gap:8px 30px}
 .plans{text-align:center}.tpage>h2,.tpage .faq h2{text-align:center}.plan ul{text-align:left;display:inline-block}
 .top nav a{position:relative;text-decoration:none!important}.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}.top nav a:hover::after,.top nav a[aria-current]::after{transform:scaleX(1)}
+footer{background:var(--tint);color:var(--ink)}footer .by{border-top-color:var(--line)!important}
+.cta{background:#fdf3cf;color:var(--ink)}.cta .btn{background:var(--ink);color:#fff}
+.plan.main{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.tarifs div{background:var(--sun);color:var(--sunink)}
 """
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
