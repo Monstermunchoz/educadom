@@ -264,3 +264,16 @@ dialog.dlg.big{max-width:min(1180px,96vw)}
  .toolbar .lbl{flex-basis:100%}
  .hero2{padding:20px}
 }
+
+/* survol : jamais de texte bleu sur fond bleu */
+.side .it:hover{background:var(--sky)!important;color:var(--brand)!important}
+.side .it[aria-current=true],.side .it[aria-current=true]:hover{background:var(--brand)!important;color:#fff!important}
+.side .it:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.side .tog:hover,.mbar .ham:hover{background:var(--brand-l)!important;color:var(--brand)!important}
+.seg button:hover{background:var(--sky)!important;color:var(--ink)!important}.seg button[aria-pressed=true]:hover{background:var(--brand-l)!important;color:var(--brand)!important}
+.convs button:hover{background:#fff!important;color:var(--brand)!important}
+.evc:hover{box-shadow:inset 4px 0 0 var(--c),inset 0 0 0 1px #cfd7ee!important}
+.wk .blk:hover{background:color-mix(in srgb,var(--c) 24%,#fff)!important}
+.hero2 .act button:hover{background:var(--brand-l)!important;color:var(--brand)!important}
+button.ghost:hover{background:#fff!important}
+button.danger:hover{background:var(--peach-l)!important}

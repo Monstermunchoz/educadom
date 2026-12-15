@@ -155,8 +155,8 @@ window.EDU={CONFIG,esc,pad,iso,parse,addD,today,fd,fdl,eur,uid,stamp,fstamp,full
  logout(){sess={pro:false,client:null};saveSess();location.hash='accueil'}};
 let dashP;
 const loadDash=()=>dashP||(dashP=Promise.all([
- new Promise((r,j)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='dash.css?v=4';l.onload=r;l.onerror=j;document.head.appendChild(l)}),
- new Promise((r,j)=>{const x=document.createElement('script');x.src='dash.js?v=4';x.onload=r;x.onerror=j;document.head.appendChild(x)})]));
+ new Promise((r,j)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='dash.css?v=5';l.onload=r;l.onerror=j;document.head.appendChild(l)}),
+ new Promise((r,j)=>{const x=document.createElement('script');x.src='dash.js?v=5';x.onload=r;x.onerror=j;document.head.appendChild(x)})]));
 {const t=$('.top'),b=$('.burger');b.addEventListener('click',()=>{const o=t.classList.toggle('open');document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')});
  $$('#mnav a').forEach(a=>a.addEventListener('click',()=>{t.classList.remove('open');document.body.classList.remove('menu');b.setAttribute('aria-expanded','false')}))}
 route();

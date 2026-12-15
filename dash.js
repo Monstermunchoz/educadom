@@ -76,11 +76,11 @@ function shell(root,kind,items){
  root.classList.toggle('mini',mini);
  root.innerHTML=`<aside class="side" aria-label="${kind==='pro'?'Menu professionnel':'Menu client'}">
   <div class="sh"><span class="nm"><b>${kind==='pro'?esc(fullName()):'Espace client'}</b><small>${kind==='pro'?'Tableau de bord':esc(fullName())}</small></span>
-  <button class="tog" type="button" aria-label="Replier le menu" title="Replier ou déplier le menu">${ic.chev}</button></div>
-  <nav>${items.map(([k,l,i,b])=>`<button class="it" type="button" data-t="${k}" title="${l}">${ic[i]}<span class="lb">${l}</span>${b?`<span class="badge" id="b-${k}" hidden></span>`:''}</button>`).join('')}</nav>
+  <button class="tog" type="button" aria-label="Replier le menu">${ic.chev}</button></div>
+  <nav>${items.map(([k,l,i,b])=>`<button class="it" type="button" data-t="${k}">${ic[i]}<span class="lb">${l}</span>${b?`<span class="badge" id="b-${k}" hidden></span>`:''}</button>`).join('')}</nav>
   <div class="bottom"><div class="sep"></div>
-   <button class="it" type="button" data-site title="Voir le site">${ic.globe}<span class="lb">Voir le site</span></button>
-   <button class="it" type="button" data-logout title="Se déconnecter">${ic.out}<span class="lb">Se déconnecter</span></button></div>
+   <button class="it" type="button" data-site>${ic.globe}<span class="lb">Voir le site</span></button>
+   <button class="it" type="button" data-logout>${ic.out}<span class="lb">Se déconnecter</span></button></div>
  </aside><div class="shade2" data-drawer></div>
  <div><div class="mbar"><button class="ham" type="button" aria-label="Ouvrir le menu" data-drawer>${ic.menu}</button><b id="${kind}-ttl"></b></div>
  <main class="main" id="${kind}-main"></main></div>`;
