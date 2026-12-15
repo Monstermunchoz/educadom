@@ -166,7 +166,9 @@ try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.
  $$('.bcard,.svc,.about .ph,.about .txt,.pc,.faq details,.quote figure').forEach(el=>{el.classList.add('rv');io.observe(el)});
  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.3});
  $$('.steps,.hv').forEach(el=>io2.observe(el))}catch(e){$$('.steps,.hv').forEach(el=>el.classList.add('in'))}
-{const m=$('#mcta'),h=$('.hero'),c=$('#contact');let a=false,b=false,ly=scrollY,dn=false;const u=()=>m.classList.toggle('on',a&&!b&&!$('#v-site').hidden);
- addEventListener('scroll',()=>{const y=scrollY,d=y-ly;if(Math.abs(d)>6){dn=d>0;m.classList.toggle('hid',dn&&y>200);ly=y}},{passive:true});
- try{new IntersectionObserver(([e])=>{a=!e.isIntersecting;u()}).observe(h);new IntersectionObserver(([e])=>{b=e.isIntersecting;u()}).observe(c)}catch(e){}}
+{const m=$('#mcta'),h=$('.hero');let past=false,n=0;const seen=new WeakMap();
+ const u=()=>m.classList.toggle('on',past&&n===0&&!$('#v-site').hidden);
+ try{new IntersectionObserver(([e])=>{past=!e.isIntersecting&&e.boundingClientRect.top<0;u()}).observe(h);
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{const w=!!seen.get(e.target);if(e.isIntersecting!==w){seen.set(e.target,e.isIntersecting);n+=e.isIntersecting?1:-1}});u()});
+  $$('#v-site main a[href="#contact"],#v-site main [data-sheet],#f-contact').forEach(el=>io.observe(el))}catch(e){}}
 }
