@@ -105,7 +105,7 @@ footer{background:var(--tint);color:var(--ink)}footer .by{border-top-color:var(-
 h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .top{background:rgba(255,255,255,.85);color:var(--ink);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
 .top .wrap{min-height:74px}
-.logo{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:600;letter-spacing:-.02em}.logo b{font-weight:600}
 .logo small{color:var(--mute);opacity:1;font-weight:400}
 .mark{flex:none;width:42px;height:42px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font:700 17px Outfit,sans-serif;position:relative;overflow:hidden}
 .mark::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--peach);right:-7px;bottom:-7px}
@@ -136,8 +136,14 @@ h1,h2,h3{font-weight:600;letter-spacing:-.025em}
 .faq details{border-top:1px solid var(--line)}.faq summary{list-style:none;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";color:var(--brand);font-size:22px;line-height:1;transition:transform .3s}.faq details[open] summary::after{transform:rotate(45deg)}
 footer{background:var(--tint);color:var(--ink)}footer a{text-decoration:none}footer a:hover{color:var(--brand)}
 :focus-visible{outline:3px solid var(--brand)}
-@media(max-width:860px){.top nav{background:#fff;border-radius:0 0 22px 22px}.top nav a{border-radius:0;border-bottom:1px solid var(--line)}.top nav a:hover{background:transparent}}
-@media(max-width:380px){.logo small{display:none}}
+@media(max-width:860px){
+.top.open{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}
+.top nav{height:calc(100vh - 100%);height:calc(100dvh - 100%);background:#fff;padding:22px 20px calc(28px + env(safe-area-inset-bottom));box-shadow:none;border-top:1px solid var(--line);clip-path:none!important;opacity:0;transition:opacity .3s,visibility .3s;overflow-y:auto}
+.top.open nav{opacity:1}
+.top nav a{border-radius:0;border-bottom:1px solid var(--line);font:600 26px Outfit,sans-serif;letter-spacing:-.02em;padding:16px 6px}.top nav a:hover{background:transparent}
+.top nav .mob{margin-top:auto;background:var(--brand);color:#fff!important;text-align:center;border:0;border-radius:16px;font:600 18px Inter,sans-serif;padding:18px}
+body.menu{overflow:hidden}}
+@media(max-width:380px){.logo{font-size:18px}}
 """
 
 FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
@@ -147,7 +153,7 @@ FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="fo
 
 def header(cur, pre="../", here=""):
     return f'''<header class="top"><div class="wrap">
-<a class="logo" href="{pre}index.html#accueil"><span class="mark" aria-hidden="true"><span>SH</span></span><span>{NOM}<small>{METIER}</small></span></a>
+<a class="logo" href="{pre}index.html#accueil"><span><b>{NOM}</b><small>{METIER}</small></span></a>
 <nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}tarifs.html"{' aria-current="page"' if here=="tarifs" else ''}>Tarifs</a><a href="{pre}blog/index.html"{' aria-current="page"' if cur else ''}>Blog</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>'''
@@ -187,7 +193,7 @@ def page(title, desc, path, body, ld, cur=False, search="", pre="../", here=""):
 {header(cur, pre, here)}
 {body}
 {footer(pre)}
-<script>{{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{{const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}})}}</script>
+<script>{{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{{const o=t.classList.toggle('open');document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}})}}</script>
 </body>
 </html>'''
 

@@ -26,7 +26,7 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html#accueil"><span class="mark" aria-hidden="true"><span>SH</span></span><span>Sophie Houriez<small>Éducatrice spécialisée libérale</small></span></a>
+<a class="logo" href="index.html#accueil"><span><b>Sophie Houriez</b><small>Éducatrice spécialisée libérale</small></span></a>
 <nav aria-label="Navigation principale" id="mnav"><a href="index.html#accompagnements">Accompagnements</a><a href="tarifs.html" aria-current="page">Tarifs</a><a href="blog/index.html">Blog</a><a href="index.html#contact">Contact</a><a class="mob" href="index.html#client">Espace client</a></nav>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>
@@ -61,6 +61,6 @@
 <div><b>Accès</b><br><a href="index.html#client">Espace client</a><br><a href="index.html#mentions">Mentions légales</a><br><a href="index.html#pro">Tableau de bord de Sophie (provisoire)</a></div>
 <div class="by"><span>© 2026 Sophie Houriez</span><span>Créé par <b>404 Agency</b></span></div>
 </div></footer>
-<script>{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')})}</script>
+<script>{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{const o=t.classList.toggle('open');document.body.classList.toggle('menu',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')})}</script>
 </body>
 </html>
