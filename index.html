@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sophie Houriez, éducatrice spécialisée libérale</title>
+<meta name="claude:search" content="Site vitrine d'une éducatrice spécialisée libérale qui intervient à domicile auprès d'enfants et d'adultes en situation de handicap, avec tarifs, formulaire de demande et foire aux questions. Il comprend un tableau de bord professionnel (demandes reçues, agenda, clients, factures, messagerie) et un espace client pour échanger des messages et consulter ses factures. Style chaleureux, jaune soleil et bleu nuit, illustration dessinée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14162a);
+--ink:light-dark(#1f2340,#eef0fb);
+--mute:light-dark(#5b5f7a,#aab0d0);
+--sun:light-dark(#f6c945,#2a2f66);
+--sunink:light-dark(#1f2340,#fbe7a6);
+--coral:light-dark(#d9482f,#ff8a6e);
+--tint:light-dark(#eef0fb,#1c1f3a);
+--line:light-dark(#dcdfee,#2f3358);
+--card:light-dark(#ffffff,#1a1d36);
+--ok:light-dark(#2d7a4f,#7fd3a2);
+--warn:light-dark(#b26a00,#ffc46b);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0 0 1em}a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,.btn{font:600 16px Figtree,sans-serif;border:0;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.alt,button.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+button.sm{padding:6px 14px;min-height:36px;font-size:14px}
+button.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+button.coral{background:var(--coral);color:#fff}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input,select,textarea{font:16px Figtree,sans-serif;width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label,.lbl{display:block;font-weight:600;font-size:15px;margin-bottom:14px}
+label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--tint)}
+.pill.new{background:var(--coral);color:#fff}.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-weight:600;color:var(--mute);font-size:13px}
+td,th{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Public */
+.top{position:sticky;top:0;z-index:20;background:var(--sun);color:var(--sunink)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.logo{font-family:"Young Serif",serif;font-size:21px;text-decoration:none;margin-right:auto;line-height:1.1}
+.logo small{display:block;font:500 13px Figtree,sans-serif;opacity:.8}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+.top nav a{text-decoration:none;padding:6px 0}.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.top .acc{display:flex;gap:8px}
+.top .acc a{font-size:14px;padding:8px 14px;min-height:40px;background:transparent;color:var(--sunink);box-shadow:inset 0 0 0 1.5px currentColor}
+@media(max-width:860px){.top nav{display:none}}
+.hero{background:var(--sun);color:var(--sunink);padding:36px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:30px;align-items:end}
+.hero p.lead{font-size:19px;max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 30px}
+.hero .cta .btn{background:var(--sunink);color:var(--sun)}.hero .cta .btn.alt{background:transparent;color:var(--sunink);box-shadow:inset 0 0 0 2px var(--sunink)}
+.facts{display:flex;gap:26px;flex-wrap:wrap;padding:16px 0 34px;font-size:15px}
+.facts b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:28px;line-height:1.1}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-width:460px;margin:0 auto}}
+section.band{padding:72px 0}
+section.tint{background:var(--tint)}
+.intro{max-width:44em;font-size:18px;color:var(--mute)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:30px}
+.svc{padding:4px 0 0;border-top:2px solid var(--ink)}
+.svc h3{margin-top:16px}.svc ul{padding-left:1.1em;margin:0;color:var(--mute)}.svc li{margin-bottom:4px}
+.svc svg{width:46px;height:46px;margin-top:18px;color:var(--coral)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:760px){.who{grid-template-columns:1fr}}
+.who blockquote{margin:0;font-family:"Young Serif",serif;font-size:24px;line-height:1.35}
+.who .sig{margin-top:18px;color:var(--mute);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tags span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:14px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:30px}
+.price{background:var(--card);border-radius:18px;padding:28px;border:1.5px solid var(--line)}
+.price.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.price .amt{font-family:"Young Serif",serif;font-size:56px;line-height:1}
+.price .amt small{font:500 18px Figtree,sans-serif}
+.price p{margin:12px 0 0;font-size:15px;opacity:.85}
+.aides{margin-top:28px;font-size:15px;color:var(--mute);max-width:52em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0;margin-top:30px;counter-reset:s}
+.step{padding:18px 22px 18px 0;border-top:2px solid var(--line);position:relative}
+.step::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.step h3{font-size:19px;margin-top:10px}.step p{color:var(--mute);font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px}
+@media(max-width:820px){.contact{grid-template-columns:1fr}}
+.contact form{background:var(--card);border-radius:20px;padding:28px;border:1.5px solid var(--line)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.choice label{margin:0;font-weight:500}.choice input{position:absolute;opacity:0;width:1px}
+.choice span{display:inline-block;padding:8px 15px;border-radius:999px;border:1.5px solid var(--line);cursor:pointer;min-height:40px}
+.choice input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choice input:focus-visible+span{outline:3px solid var(--coral)}
+.prog{height:6px;border-radius:9px;background:var(--tint);overflow:hidden}.prog i{display:block;height:100%;width:25%;background:var(--coral);transition:width .3s}
+.stepn{font-size:14px;color:var(--mute);margin:8px 0 14px}
+fieldset{border:0;padding:0;margin:0}legend{font-family:"Young Serif",serif;font-size:24px;margin-bottom:14px;padding:0}
+.fnav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}.fnav #f-next,.fnav #f-send{margin-left:auto}
+label.consent{font-weight:400;display:flex;gap:10px;align-items:flex-start}label.consent input{width:auto;margin-top:5px}
+.bad{border-color:var(--coral)!important}
+.portrait{margin:0 0 22px;max-width:300px}.portrait svg,.portrait img{width:100%;height:auto;display:block;border-radius:26px 26px 120px 26px;background:var(--sun)}
+.portrait figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.dl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0 0 18px}.dl dt{color:var(--mute)}.dl dd{margin:0}
+@media(max-width:520px){.dl{grid-template-columns:1fr}.dl dd{margin-bottom:6px}}
+dialog h3{font-size:18px;margin:18px 0 8px;font-family:Figtree,sans-serif;font-weight:700}
+fieldset:not([hidden]){animation:stepIn .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.choice span{transition:background .15s,border-color .15s,color .15s}.choice span:hover{border-color:var(--ink)}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 60%,transparent)}
+button,.btn{transition:transform .15s,background .15s}button:active,.btn:active{transform:scale(.97)}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+dialog[open]{animation:stepIn .25s ease-out}
+.sent{padding:22px;border-radius:14px;background:var(--tint);margin-top:6px}
+.faq details{border-top:1px solid var(--line);padding:16px 0}.faq summary{font-weight:600;cursor:pointer;font-size:17px}
+.faq details p{margin:10px 0 0;color:var(--mute)}
+footer{background:var(--ink);color:var(--bg);padding:48px 0 30px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:26px}
+footer a{color:inherit}footer .by{grid-column:1/-1;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;opacity:.85}
+footer .by b{font-weight:700}
+
+/* App areas */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);color:var(--bg);padding:22px 16px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .logo{margin:0 0 22px 8px;color:var(--bg)}
+.side button{background:transparent;color:var(--bg);justify-content:flex-start;border-radius:10px;font-weight:500;width:100%}
+.side button[aria-current=true]{background:var(--sun);color:var(--sunink)}
+.side .badge{margin-left:auto;background:var(--coral);color:#fff;border-radius:999px;font-size:12px;padding:1px 8px}
+.side .out{margin-top:auto;opacity:.8}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:sticky;height:auto;flex-direction:row;overflow-x:auto;padding:10px;z-index:10}.side .logo{display:none}.side button{width:auto;flex:none}.side .out{margin-top:0}}
+.main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1180px}
+.main h1{font-size:clamp(28px,3.4vw,38px)}
+.demo{font-size:13px;color:var(--mute);margin:-6px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:28px}
+.kpi{background:var(--tint);border-radius:16px;padding:18px}
+.kpi b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:34px;line-height:1.1}
+.kpi span{color:var(--mute);font-size:14px}
+.kpi.hot{background:var(--sun);color:var(--sunink)}.kpi.hot span{color:inherit;opacity:.8}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0 24px}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-bottom:24px}
+.panel h2{font-size:22px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel h2 .sp{margin-left:auto}
+.req{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:6px}
+.req:first-of-type{border-top:0}
+.req .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.req .h b{font-size:17px}
+.req .meta{color:var(--mute);font-size:14px}.req .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.week{grid-template-columns:1fr}}
+.day{background:var(--tint);border-radius:12px;padding:10px;min-height:150px}
+.day.today{box-shadow:inset 0 0 0 2px var(--coral)}
+.day h4{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--mute)}
+.ev{background:var(--card);border-left:4px solid var(--ink);border-radius:8px;padding:7px 8px;font-size:13.5px;margin-bottom:6px;line-height:1.35}
+.ev.cesu{border-left-color:var(--coral)}
+.ev b{display:block}
+.ev button{background:none;color:var(--mute);padding:0;min-height:0;font-size:12px;font-weight:500;text-decoration:underline}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.toolbar .lbl{font-weight:600;margin-right:auto}
+.chat{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;min-height:460px;background:var(--card)}
+@media(max-width:700px){.chat{grid-template-columns:1fr}}
+.convs{border-right:1px solid var(--line);background:var(--tint)}
+.convs button{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line);padding:14px;font-weight:500}
+.convs button[aria-current=true]{background:var(--card)}
+.convs small{display:block;color:var(--mute);font-weight:400;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.thread{display:flex;flex-direction:column}
+.msgs{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;max-height:520px}
+.m{max-width:78%;padding:10px 14px;border-radius:16px;background:var(--tint);align-self:flex-start;font-size:15px}
+.m.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.m time{display:block;font-size:12px;opacity:.65;margin-top:3px}
+.send{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.send input{flex:1}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(680px,94vw);width:100%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(20,22,42,.55)}
+dialog .in{padding:26px}
+dialog .foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.inv{background:#fff;color:#1f2340;padding:30px;border-radius:12px;font-size:14.5px}
+.dayl{font-size:13px;color:var(--mute);margin-bottom:4px}.dayl::first-letter{text-transform:uppercase}
+@media(max-width:520px){.inv{padding:16px;font-size:13.5px}dialog .in{padding:16px}.inv td,.inv th{padding:8px 4px}}
+.inv .hd{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.inv h3{font-size:26px;margin:0}
+.inv table td,.inv table th{border-color:#e3e5f0;color:#1f2340}
+.inv .tot{text-align:right;font-family:"Young Serif",serif;font-size:24px;margin-top:14px}
+.inv .note{margin-top:18px;font-size:13px;color:#5b5f7a}
+.login{min-height:100vh;display:grid;place-items:center;background:var(--sun);color:var(--sunink);padding:20px}
+.login form{background:var(--card);color:var(--ink);padding:32px;border-radius:22px;width:min(420px,100%)}
+.login .back{display:inline-block;margin-top:16px;font-size:14px}
+.empty{color:var(--mute);padding:14px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:99;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+[hidden]{display:none!important}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ============ SITE PUBLIC ============ -->
+<div id="v-site">
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#accueil"><span class="cf-name">Sophie</span><small>Éducatrice spécialisée libérale</small></a>
+  <nav aria-label="Navigation principale">
+   <a href="#accompagnements">Accompagnements</a><a href="#qui">Qui suis-je</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="acc"><a class="btn" href="#client">Espace client</a></div>
+ </div>
+</header>
+
+<section class="hero" id="accueil">
+ <div class="wrap">
+  <div>
+   <h1>Un accompagnement éducatif chez vous, à votre rythme.</h1>
+   <p class="lead">Éducatrice spécialisée diplômée d'État, j'accompagne à domicile des enfants et des adultes en situation de handicap, ainsi que leurs proches : vie quotidienne, sorties, rendez-vous et démarches administratives.</p>
+   <div class="cta"><a class="btn" href="#contact">Faire une demande</a><a class="btn alt" href="#tarifs">Voir les tarifs</a></div>
+   <div class="facts">
+    <div><b>50 €/h</b>en libéral</div>
+    <div><b>40 €/h</b>en CESU</div>
+    <div><b>Enfants et adultes</b><span class="cf-zone">Secteur à préciser</span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 480 420" role="img" aria-label="Illustration : une éducatrice et une personne accompagnée assises à une table, avec des papiers, dans une maison">
+   <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 410 L40 175 L240 40 L442 178 L442 410" fill="var(--bg)"/>
+    <path d="M22 188 L240 30 L460 190"/>
+    <path d="M340 104 L340 60 L376 60 L376 128"/>
+    <path d="M300 214 q42 -4 84 2 l-2 70 q-40 4 -82 -2 z" fill="var(--tint)"/>
+    <path d="M342 214 l-1 72 M300 250 l83 2"/>
+    <path d="M120 120 q-2 30 2 44" stroke-dasharray="1 9" opacity=".6"/>
+    <path d="M150 152 l0 30 M136 182 q14 -14 28 0" />
+    <path d="M128 182 l44 0 l-8 18 l-28 0 z" fill="var(--sun)"/>
+    <path d="M64 344 q170 -8 360 2"/>
+    <path d="M110 344 l-6 60 M400 346 l6 58"/>
+    <!-- table papers -->
+    <path d="M196 336 l40 -12 l18 12 l-38 12 z" fill="#fff"/>
+    <path d="M250 334 l46 -6 l8 12 l-46 6 z" fill="#fff"/>
+    <path d="M206 336 l22 -7 M212 340 l22 -7 M262 334 l26 -4"/>
+    <path d="M300 320 l14 -26" stroke="var(--coral)"/>
+    <!-- person left (educatrice) -->
+    <path d="M150 248 q0 -30 26 -30 q26 0 26 30 q0 26 -26 28 q-26 -2 -26 -28z" fill="var(--sun)"/>
+    <path d="M146 246 q4 -40 34 -36 q26 4 26 34 q-6 -18 -26 -20 q-18 0 -34 22z" fill="currentColor"/>
+    <path d="M168 250 l0 2 M186 250 l0 2 M172 262 q6 5 12 0"/>
+    <path d="M118 344 q0 -66 58 -66 q56 0 60 54" fill="var(--coral)"/>
+    <path d="M206 318 q12 6 22 4"/>
+    <!-- person right in wheelchair -->
+    <path d="M322 236 q0 -28 24 -28 q24 0 24 28 q0 24 -24 26 q-24 -2 -24 -26z" fill="var(--sun)"/>
+    <path d="M320 232 q6 -30 28 -28 q22 2 24 26 q-12 -14 -30 -10 q-12 3 -22 12z" fill="currentColor"/>
+    <path d="M338 240 l0 2 M356 240 l0 2 M340 252 q6 4 12 0"/>
+    <path d="M304 340 q-2 -70 42 -72 q44 2 46 60" fill="var(--tint)"/>
+    <path d="M294 326 q4 -6 12 -6"/>
+    <circle cx="378" cy="372" r="30" fill="var(--bg)"/>
+    <circle cx="378" cy="372" r="4"/>
+    <path d="M352 340 l52 0 l6 -30"/>
+    <!-- plant -->
+    <path d="M92 344 l-6 -34 l30 0 l-6 34" fill="var(--tint)"/>
+    <path d="M100 310 q-16 -30 -2 -50 M102 310 q10 -34 26 -40 M101 310 q-2 -26 -16 -36"/>
+    <path d="M98 262 q-14 -4 -8 -16 q12 2 8 16z M126 270 q4 -14 16 -10 q-4 12 -16 10z M86 276 q-14 -2 -12 -14 q12 0 12 14z" fill="var(--sun)"/>
+   </g>
+  </svg>
+ </div>
+</section>
+
+<section class="band" id="accompagnements">
+ <div class="wrap">
+  <h2>Ce que je fais avec vous</h2>
+  <p class="intro">Chaque accompagnement part de votre situation, pas d'un programme tout fait. On commence par se rencontrer, puis on construit ensemble ce qui vous aide vraiment.</p>
+  <div class="grid3">
+   <div class="svc">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24 L24 8 L42 24 M11 20 v20 h26 v-20"/><path d="M20 40 v-10 h8 v10"/></svg>
+    <h3>Au quotidien, à domicile</h3>
+    <ul><li>Autonomie dans les gestes de tous les jours</li><li>Repères, routines et organisation de la journée</li><li>Communication et gestion des émotions</li><li>Temps de relais pour les aidants</li></ul>
+   </div>
+   <div class="svc">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="12" r="5"/><circle cx="32" cy="14" r="4"/><path d="M8 42 q2 -18 8 -20 q6 2 8 20 M26 42 q2 -14 6 -16 q5 2 8 16"/></svg>
+    <h3>Accompagnement à l'extérieur</h3>
+    <ul><li>Rendez-vous médicaux et administratifs</li><li>Courses, transports, sorties</li><li>Loisirs et vie sociale</li><li>Lien avec l'école, l'employeur ou l'établissement</li></ul>
+   </div>
+   <div class="svc">
+    <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6 h18 l8 8 v28 h-26 z"/><path d="M30 6 v8 h8 M18 22 h14 M18 28 h14 M18 34 h8"/></svg>
+    <h3>Papiers et démarches</h3>
+    <ul><li>Dossiers MDPH, CAF, CPAM</li><li>Courriers, rendez-vous, relances</li><li>Classement et suivi des documents</li><li>Orientation vers les bons interlocuteurs</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="qui">
+ <div class="wrap who">
+  <div>
+   <h2>Qui suis-je</h2>
+   <p>Je m'appelle <span class="cf-full">Sophie</span>. Éducatrice spécialisée diplômée d'État, j'ai travaillé en établissement avant de m'installer en libéral pour intervenir là où les choses se passent vraiment : chez vous.</p>
+   <p>J'accompagne des enfants, des adolescents et des adultes, avec ou sans notification MDPH. Je travaille en lien avec les familles et les autres professionnels qui vous entourent.</p>
+   <div class="tags"><span>Handicap mental</span><span>Handicap moteur</span><span>Troubles du spectre de l'autisme</span><span>Troubles psychiques</span><span>Polyhandicap</span><span>TDAH, troubles dys</span></div>
+  </div>
+  <div>
+   <figure class="portrait">
+    <!-- Photo provisoire : remplacer ce SVG par <img src="photo.jpg" alt="Portrait de Sophie Houriez"> -->
+    <svg viewBox="0 0 300 340" role="img" aria-label="Photo provisoire, en attendant le portrait">
+     <g fill="none" stroke="#1f2340" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 340 q8 -92 110 -96 q102 4 110 96" fill="#d9482f"/>
+      <path d="M126 246 l2 -26 h44 l2 26 q-24 18 -48 0z" fill="#f2c8a4"/>
+      <path d="M96 150 q0 -66 54 -66 q54 0 54 66 q0 70 -54 72 q-54 -2 -54 -72z" fill="#f2c8a4"/>
+      <path d="M86 170 q-12 -110 70 -106 q80 6 62 112 q-8 -50 -30 -66 q-30 24 -86 22 q-10 14 -16 38z" fill="#1f2340"/>
+      <path d="M130 150 l0 4 M170 150 l0 4 M134 184 q16 12 32 0 M150 158 q-4 12 2 14"/>
+      <path d="M92 162 q-8 30 4 64 M208 162 q10 34 -2 64" stroke="#1f2340" stroke-width="10"/>
+     </g>
+    </svg>
+    <figcaption>Photo provisoire, à remplacer par un portrait.</figcaption>
+   </figure>
+   <blockquote>« Mon travail, c'est d'aider chacun à faire un peu plus par lui-même, et de soulager ceux qui l'entourent. »</blockquote>
+   <p class="sig">Parcours, diplômes et expériences à compléter.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="tarifs">
+ <div class="wrap">
+  <h2>Tarifs</h2>
+  <p class="intro">Deux façons de régler, au choix. Le premier échange téléphonique est gratuit et sans engagement.</p>
+  <div class="prices">
+   <div class="price main"><div>Accompagnement en libéral</div><div class="amt">50 €<small> / heure</small></div><p>Facture remise après chaque mois. Règlement par virement ou chèque.</p></div>
+   <div class="price"><div>Chèque emploi service (CESU)</div><div class="amt">40 €<small> / heure</small></div><p>Vous déclarez les heures sur le site de l'Urssaf CESU. Ce mode peut ouvrir droit à un avantage fiscal, selon votre situation.</p></div>
+  </div>
+  <p class="aides">Selon votre situation, une partie de l'accompagnement peut être financée : PCH (prestation de compensation du handicap), AEEH et ses compléments, certaines mutuelles, ou des CESU préfinancés par un employeur. On fait le point ensemble lors du premier échange.</p>
+ </div>
+</section>
+
+<section class="band tint">
+ <div class="wrap">
+  <h2>Comment ça se passe</h2>
+  <div class="steps">
+   <div class="step"><h3>Vous me contactez</h3><p>Par le formulaire ou par téléphone. Je vous rappelle sous 48 h.</p></div>
+   <div class="step"><h3>On se rencontre</h3><p>Chez vous, pour comprendre la situation, les besoins et les attentes de chacun.</p></div>
+   <div class="step"><h3>On fixe un cadre</h3><p>Objectifs, fréquence, horaires et mode de règlement, noir sur blanc.</p></div>
+   <div class="step"><h3>On avance</h3><p>Des points réguliers pour ajuster. Votre espace client garde tout au même endroit.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap contact">
+  <div>
+   <h2>Faire une demande</h2>
+   <p class="intro">Quatre courtes étapes, environ cinq minutes. Plus vous m'en dites, mieux je peux préparer notre premier échange. Les champs facultatifs sont indiqués comme tels.</p>
+   <p><b>Téléphone</b><br><span class="cf-tel">06 00 00 00 00</span></p>
+   <p><b>E-mail</b><br><span class="cf-mail">contact@exemple.fr</span></p>
+   <p><b>Secteur</b><br><span class="cf-zone">Secteur à préciser</span></p>
+  </div>
+  <form id="f-contact" novalidate>
+   <div class="prog" aria-hidden="true"><i id="f-bar"></i></div>
+   <p class="stepn" id="f-stepn"></p>
+
+   <fieldset data-step="Vous">
+    <legend>Vous</legend>
+    <div class="row2">
+     <label>Prénom<input name="prenom" required autocomplete="given-name"></label>
+     <label>Nom<input name="nom" required autocomplete="family-name"></label>
+    </div>
+    <label>Vous êtes
+     <select name="lien"><option>Parent</option><option>La personne elle-même</option><option>Conjoint ou conjointe</option><option>Frère, sœur ou autre proche</option><option>Tuteur ou curateur</option><option>Professionnel (établissement, service social…)</option></select>
+    </label>
+    <div class="row2">
+     <label>Téléphone<input name="tel" type="tel" required autocomplete="tel"></label>
+     <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+    </div>
+    <div class="lbl">Meilleur moment pour vous rappeler
+     <div class="choice">
+      <label><input type="checkbox" name="rappel" value="Matin"><span>Matin</span></label>
+      <label><input type="checkbox" name="rappel" value="Midi"><span>Midi</span></label>
+      <label><input type="checkbox" name="rappel" value="Après-midi"><span>Après-midi</span></label>
+      <label><input type="checkbox" name="rappel" value="Soir"><span>Soir</span></label>
+     </div>
+    </div>
+   </fieldset>
+
+   <fieldset data-step="La personne accompagnée" hidden>
+    <legend>La personne accompagnée</legend>
+    <div class="row2">
+     <label>Prénom<input name="bPrenom" required></label>
+     <label>Âge<input name="bAge" type="number" min="0" max="120" required inputmode="numeric"></label>
+    </div>
+    <div class="lbl">Situation (plusieurs choix possibles)
+     <div class="choice">
+      <label><input type="checkbox" name="situation" value="Handicap mental"><span>Handicap mental</span></label>
+      <label><input type="checkbox" name="situation" value="Handicap moteur"><span>Handicap moteur</span></label>
+      <label><input type="checkbox" name="situation" value="Autisme (TSA)"><span>Autisme (TSA)</span></label>
+      <label><input type="checkbox" name="situation" value="Troubles psychiques"><span>Troubles psychiques</span></label>
+      <label><input type="checkbox" name="situation" value="Polyhandicap"><span>Polyhandicap</span></label>
+      <label><input type="checkbox" name="situation" value="TDAH, troubles dys"><span>TDAH, troubles dys</span></label>
+      <label><input type="checkbox" name="situation" value="Handicap sensoriel"><span>Handicap sensoriel</span></label>
+      <label><input type="checkbox" name="situation" value="Autre ou pas de diagnostic"><span>Autre, pas de diagnostic</span></label>
+     </div>
+    </div>
+    <div class="row2">
+     <label>Notification MDPH<select name="mdph"><option>Oui</option><option>Demande en cours</option><option>Non</option><option>Je ne sais pas</option></select></label>
+     <label>Mesure de protection<select name="protection"><option>Aucune</option><option>Curatelle</option><option>Tutelle</option><option>Habilitation familiale</option><option>Je ne sais pas</option></select></label>
+    </div>
+    <div class="row2">
+     <label>Lieu de vie<select name="vie"><option>En famille</option><option>Seul ou seule</option><option>En couple</option><option>En établissement ou foyer</option></select></label>
+     <label>Commune d'intervention<input name="commune" required autocomplete="address-level2"></label>
+    </div>
+    <label>Autres professionnels qui interviennent déjà (facultatif)<input name="pros" placeholder="SESSAD, orthophoniste, auxiliaire de vie…"></label>
+   </fieldset>
+
+   <fieldset data-step="Le besoin" hidden>
+    <legend>Le besoin</legend>
+    <div class="lbl">Type d'aide (plusieurs choix possibles)
+     <div class="choice">
+      <label><input type="checkbox" name="aide" value="Vie quotidienne à domicile"><span>Vie quotidienne à domicile</span></label>
+      <label><input type="checkbox" name="aide" value="Autonomie"><span>Autonomie</span></label>
+      <label><input type="checkbox" name="aide" value="Sorties, courses, transports"><span>Sorties, courses, transports</span></label>
+      <label><input type="checkbox" name="aide" value="Rendez-vous médicaux"><span>Rendez-vous médicaux</span></label>
+      <label><input type="checkbox" name="aide" value="Démarches administratives"><span>Démarches administratives</span></label>
+      <label><input type="checkbox" name="aide" value="Scolarité"><span>Scolarité</span></label>
+      <label><input type="checkbox" name="aide" value="Répit des aidants"><span>Répit des aidants</span></label>
+     </div>
+    </div>
+    <label>Démarches concernées, si besoin (facultatif)<input name="demarches" placeholder="Dossier MDPH, CAF, CPAM, banque, impôts…"></label>
+    <div class="row2">
+     <label>Fréquence souhaitée<select name="freq"><option>Ponctuelle</option><option>Une fois par semaine</option><option>Plusieurs fois par semaine</option><option>Tous les jours</option><option>À définir ensemble</option></select></label>
+     <label>Heures par semaine (environ)<input name="heures" type="number" min="0" step="0.5" inputmode="decimal"></label>
+    </div>
+    <div class="lbl">Jours possibles
+     <div class="choice">
+      <label><input type="checkbox" name="jours" value="Lun"><span>Lun</span></label>
+      <label><input type="checkbox" name="jours" value="Mar"><span>Mar</span></label>
+      <label><input type="checkbox" name="jours" value="Mer"><span>Mer</span></label>
+      <label><input type="checkbox" name="jours" value="Jeu"><span>Jeu</span></label>
+      <label><input type="checkbox" name="jours" value="Ven"><span>Ven</span></label>
+      <label><input type="checkbox" name="jours" value="Sam"><span>Sam</span></label>
+     </div>
+    </div>
+    <div class="lbl">Moments de la journée
+     <div class="choice">
+      <label><input type="checkbox" name="creneaux" value="Matin"><span>Matin</span></label>
+      <label><input type="checkbox" name="creneaux" value="Après-midi"><span>Après-midi</span></label>
+      <label><input type="checkbox" name="creneaux" value="Fin de journée"><span>Fin de journée</span></label>
+     </div>
+    </div>
+    <label>Début souhaité<select name="debut"><option>Dès que possible</option><option>Dans le mois</option><option>Dans les trois mois</option><option>Je me renseigne</option></select></label>
+   </fieldset>
+
+   <fieldset data-step="Financement et message" hidden>
+    <legend>Financement et message</legend>
+    <label>Mode de règlement envisagé
+     <select name="mode"><option value="liberal">Libéral (50 €/h)</option><option value="cesu">CESU (40 €/h)</option><option value="?" selected>À voir ensemble</option></select>
+    </label>
+    <div class="lbl">Aides déjà perçues (facultatif)
+     <div class="choice">
+      <label><input type="checkbox" name="aides" value="PCH"><span>PCH</span></label>
+      <label><input type="checkbox" name="aides" value="AEEH"><span>AEEH</span></label>
+      <label><input type="checkbox" name="aides" value="AAH"><span>AAH</span></label>
+      <label><input type="checkbox" name="aides" value="CESU préfinancés"><span>CESU préfinancés</span></label>
+      <label><input type="checkbox" name="aides" value="Aucune"><span>Aucune</span></label>
+     </div>
+    </div>
+    <label>Décrivez la situation et ce que vous attendez<textarea name="message" required placeholder="Ce qui est difficile aujourd'hui, ce que vous aimeriez voir changer, ce qui fonctionne déjà…"></textarea></label>
+    <label>Comment m'avez-vous connue ?<select name="source"><option>Bouche-à-oreille</option><option>Recherche internet</option><option>MDPH ou service social</option><option>Un autre professionnel</option><option>Autre</option></select></label>
+    <label class="consent"><input type="checkbox" name="rgpd" required>J'accepte que ces informations soient utilisées pour me recontacter et préparer l'accompagnement. Elles ne sont jamais transmises à des tiers.</label>
+   </fieldset>
+
+   <p id="f-err" class="pill new" hidden>Merci de remplir les champs obligatoires de cette étape.</p>
+   <div class="fnav"><button type="button" class="alt" id="f-prev" hidden>Retour</button><button type="button" id="f-next">Continuer</button><button type="submit" id="f-send" hidden>Envoyer ma demande</button></div>
+   <div class="sent" id="f-ok" hidden><b>Merci, votre demande est bien arrivée.</b><br>Je vous recontacte sous 48 h. Dans cet aperçu, elle apparaît dans le tableau de bord de l'espace pro.</div>
+  </form>
+ </div>
+</section>
+
+<section class="band tint" id="faq">
+ <div class="wrap faq" style="max-width:880px">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Faut-il une notification MDPH ?</summary><p>Non. J'interviens avec ou sans notification. Si vous en avez une, elle peut ouvrir droit à des aides qui financent une partie de l'accompagnement.</p></details>
+  <details><summary>Quelle différence entre le tarif libéral et le CESU ?</summary><p>En libéral, je vous facture mes heures (50 €/h). En CESU, vous êtes l'employeur : vous déclarez les heures sur le site de l'Urssaf CESU (40 €/h), qui calcule les cotisations. Je vous aide à faire le bon choix selon votre situation.</p></details>
+  <details><summary>Combien d'heures par semaine ?</summary><p>Cela dépend des besoins : certaines familles font appel à moi deux heures par semaine, d'autres plusieurs demi-journées. On le définit ensemble et on l'ajuste au fil du temps.</p></details>
+  <details><summary>Que trouve-t-on dans l'espace client ?</summary><p>Vos prochains rendez-vous, vos factures ou relevés d'heures, et une messagerie pour échanger avec moi sans passer par des SMS éparpillés.</p></details>
+  <details><summary>Les frais de déplacement sont-ils compris ?</summary><p>Oui, dans le secteur d'intervention habituel. Au-delà, une participation peut être demandée, toujours annoncée à l'avance.</p></details>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><b class="cf-name">Sophie</b><br>Éducatrice spécialisée diplômée d'État<br>Intervention à domicile, <span class="cf-zone">secteur à préciser</span></div>
+  <div><b>Contact</b><br><span class="cf-tel">06 00 00 00 00</span><br><span class="cf-mail">contact@exemple.fr</span></div>
+  <div><b>Accès</b><br><a href="#client">Espace client</a><br><a href="#pro">Espace professionnel</a><br><a href="#mentions">Mentions légales</a></div>
+  <div class="by"><span>© <span id="yr"></span> <span class="cf-name">Sophie</span>, SIRET à compléter</span><span>Créé par <b>404 Agency</b></span></div>
+ </div>
+</footer>
+</div>
+
+<!-- ============ MENTIONS ============ -->
+<div id="v-mentions" hidden>
+ <section class="band"><div class="wrap" style="max-width:820px">
+  <p><a href="#accueil">← Retour au site</a></p>
+  <h1>Mentions légales</h1>
+  <p><b>Éditrice :</b> <span class="cf-full">Sophie</span>, éducatrice spécialisée en libéral. SIRET à compléter. Adresse professionnelle à compléter.</p>
+  <p><b>Hébergement :</b> à compléter selon l'hébergeur choisi.</p>
+  <p><b>Données personnelles :</b> les informations envoyées par le formulaire servent uniquement à répondre à votre demande et à assurer le suivi de l'accompagnement. Vous pouvez demander leur consultation, leur correction ou leur suppression à tout moment par e-mail.</p>
+  <p><b>Conception :</b> 404 Agency.</p>
+ </div></section>
+</div>
+
+<!-- ============ LOGIN ============ -->
+<div id="v-login" class="login" hidden>
+ <form id="f-login">
+  <h2 id="l-title">Espace professionnel</h2>
+  <p id="l-sub" class="demo"></p>
+  <div id="l-client" hidden><label>Compte client<select id="l-who"></select></label></div>
+  <label>Mot de passe<input type="password" id="l-pw" autocomplete="current-password"></label>
+  <p id="l-err" class="pill new" hidden>Mot de passe incorrect.</p>
+  <button type="submit">Se connecter</button><br>
+  <a class="back" href="#accueil">← Retour au site</a>
+ </form>
+</div>
+
+<!-- ============ ESPACE PRO ============ -->
+<div id="v-pro" class="app" hidden>
+ <aside class="side" aria-label="Menu professionnel">
+  <a class="logo" href="#accueil"><span class="cf-name">Sophie</span><small>Espace pro</small></a>
+  <button data-t="apercu">Aperçu</button>
+  <button data-t="demandes">Demandes<span class="badge" id="b-dem"></span></button>
+  <button data-t="agenda">Agenda</button>
+  <button data-t="clients">Clients</button>
+  <button data-t="factures">Factures</button>
+  <button data-t="messages">Messages<span class="badge" id="b-msg"></span></button>
+  <button class="out" data-out>Se déconnecter</button>
+ </aside>
+ <main class="main" id="pro-main"></main>
+</div>
+
+<!-- ============ ESPACE CLIENT ============ -->
+<div id="v-client" class="app" hidden>
+ <aside class="side" aria-label="Menu client">
+  <a class="logo" href="#accueil"><span class="cf-name">Sophie</span><small>Espace client</small></a>
+  <button data-c="accueil">Mon accueil</button>
+  <button data-c="messages">Messages</button>
+  <button data-c="factures">Factures</button>
+  <button class="out" data-out>Se déconnecter</button>
+ </aside>
+ <main class="main" id="cli-main"></main>
+</div>
+
+<dialog id="dlg"><div class="in" id="dlg-in"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+/* ---- À personnaliser ---- */
+const CONFIG={prenom:"Sophie",nom:"Houriez",zone:"Secteur à préciser",tel:"06 00 00 00 00",mail:"contact@exemple.fr",siret:"SIRET à compléter",adresse:"Adresse professionnelle à compléter",tauxLiberal:50,tauxCesu:40,mdpPro:"demo",mdpClient:"demo"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=new Date();today.setHours(0,0,0,0);
+const fd=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
+const fdl=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const uid=()=>Math.random().toString(36).slice(2,9);
+const stamp=()=>{const d=new Date();return iso(d)+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
+const fstamp=s=>{const[d,t]=s.split(' ');return (d===iso(new Date())?"aujourd'hui":fd(d))+(t?' à '+t.replace(':','h'):'')};
+const fullName=()=>(CONFIG.prenom+' '+CONFIG.nom).trim();
+
+/* config into page */
+$$('.cf-name').forEach(e=>e.textContent=e.closest('.side')?CONFIG.prenom:fullName());
+$$('.cf-full').forEach(e=>e.textContent=fullName());
+$$('.cf-zone').forEach(e=>e.textContent=CONFIG.zone);
+$$('.cf-tel').forEach(e=>e.textContent=CONFIG.tel);
+$$('.cf-mail').forEach(e=>e.textContent=CONFIG.mail);
+$('#yr').textContent=today.getFullYear();
+
+/* ---- Données de démonstration ---- */
+const KEY='educ-site-demo-v2';
+function seed(){
+ const D=n=>iso(addD(today,n));
+ const monday=addD(today,-((today.getDay()+6)%7));
+ const W=n=>iso(addD(monday,n));
+ const c=[
+  {id:'c1',nom:'Famille Martin',benef:'Léo, 9 ans',email:'martin@exemple.fr',tel:'06 11 22 33 44',adresse:'12 rue des Lilas',mode:'liberal'},
+  {id:'c2',nom:'M. Bernard Petit',benef:'Lui-même, 42 ans',email:'b.petit@exemple.fr',tel:'06 55 66 77 88',adresse:'3 allée du Moulin',mode:'cesu'},
+  {id:'c3',nom:'Famille Rousseau',benef:'Inès, 15 ans',email:'rousseau@exemple.fr',tel:'07 12 34 56 78',adresse:'8 place de l\'Église',mode:'cesu'}
+ ];
+ const r=[
+  {id:uid(),c:'c1',d:W(0),h:'16:30',dur:2,o:'Routine du soir, devoirs'},
+  {id:uid(),c:'c2',d:W(1),h:'09:30',dur:3,o:'Rendez-vous CAF puis courses'},
+  {id:uid(),c:'c3',d:W(2),h:'14:00',dur:2,o:'Atelier autonomie transports'},
+  {id:uid(),c:'c1',d:W(3),h:'16:30',dur:2,o:'Routine du soir'},
+  {id:uid(),c:'c2',d:W(4),h:'10:00',dur:2,o:'Dossier MDPH, renouvellement'},
+  {id:uid(),c:'c3',d:W(5),h:'10:00',dur:3,o:'Sortie piscine'},
+  {id:uid(),c:'c1',d:W(7),h:'16:30',dur:2,o:'Routine du soir'},
+  {id:uid(),c:'c2',d:W(8),h:'09:30',dur:2,o:'Médecin traitant'},
+  {id:uid(),c:'c1',d:W(-7),h:'16:30',dur:2,o:'Routine du soir'},
+  {id:uid(),c:'c2',d:W(-6),h:'09:30',dur:3,o:'Banque et courrier'}
+ ];
+ const pm=new Date(today.getFullYear(),today.getMonth()-1,1);
+ const pml=pm.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+ const f=[
+  {id:uid(),num:today.getFullYear()+'-014',c:'c1',d:D(-14),periode:pml,lignes:[{t:'Accompagnement éducatif à domicile',q:16,p:50}],type:'facture',statut:'payee'},
+  {id:uid(),num:'CESU-'+today.getFullYear()+'-009',c:'c2',d:D(-13),periode:pml,lignes:[{t:'Accompagnement et démarches administratives',q:20,p:40}],type:'cesu',statut:'declaree'},
+  {id:uid(),num:'CESU-'+today.getFullYear()+'-010',c:'c3',d:D(-13),periode:pml,lignes:[{t:'Accompagnement à l\'autonomie',q:12,p:40}],type:'cesu',statut:'attente'}
+ ];
+ const m=[
+  {id:uid(),c:'c1',de:'client',t:'Bonjour, Léo a très bien dormi après la séance de mardi. Est-ce qu\'on peut décaler jeudi à 17h ?',d:D(-2)+' 19:12',lu:true},
+  {id:uid(),c:'c1',de:'pro',t:'Bonsoir, oui sans problème, je note 17h jeudi. Bonne soirée à vous deux.',d:D(-2)+' 20:03',lu:true},
+  {id:uid(),c:'c2',de:'client',t:'J\'ai reçu un courrier de la MDPH, je vous le montre lundi ?',d:D(-1)+' 11:40',lu:false},
+  {id:uid(),c:'c3',de:'pro',t:'Le relevé d\'heures du mois dernier est disponible dans votre espace. N\'oubliez pas de le déclarer sur le site CESU.',d:D(-13)+' 18:20',lu:true}
+ ];
+ const q=[
+  {id:uid(),d:D(0)+' 08:14',nom:'Claire Dumont',email:'claire.d@exemple.fr',tel:'06 98 76 54 32',mode:'cesu',statut:'nouvelle',
+   msg:'Mon fils est autiste, en attente de place en SESSAD depuis un an. Les fins de journée sont très difficiles, surtout le retour de l\'école et le moment du bain. J\'aimerais aussi de l\'aide pour comprendre le dossier de renouvellement MDPH.',
+   x:{lien:'Parent',rappel:['Midi','Soir'],bPrenom:'Hugo',bAge:'7',situation:['Autisme (TSA)'],mdph:'Oui',protection:'Aucune',vie:'En famille',commune:'Commune de démonstration',pros:'Orthophoniste le mercredi',aide:['Vie quotidienne à domicile','Démarches administratives','Répit des aidants'],demarches:'Renouvellement MDPH',freq:'Plusieurs fois par semaine',heures:'4',jours:['Lun','Jeu'],creneaux:['Fin de journée'],debut:'Dès que possible',aides:['AEEH'],source:'MDPH ou service social'}},
+  {id:uid(),d:D(-1)+' 21:47',nom:'Jean-Marc Lefèvre',email:'jm.lefevre@exemple.fr',tel:'06 45 12 78 90',mode:'?',statut:'nouvelle',
+   msg:'Ma sœur vit seule depuis le décès de notre mère. Elle se débrouille au quotidien mais les courriers s\'accumulent et elle a reçu une relance des impôts. Elle est d\'accord pour être aidée.',
+   x:{lien:'Frère, sœur ou autre proche',rappel:['Soir'],bPrenom:'Sandrine',bAge:'38',situation:['Handicap mental'],mdph:'Oui',protection:'Curatelle',vie:'Seul ou seule',commune:'Commune de démonstration',pros:'',aide:['Démarches administratives','Autonomie'],demarches:'Impôts, CAF, classement du courrier',freq:'Une fois par semaine',heures:'2',jours:['Mar','Mer'],creneaux:['Matin'],debut:'Dans le mois',aides:['AAH'],source:'Recherche internet'}},
+  {id:uid(),d:D(-5)+' 10:05',nom:'Nadia Benali',email:'nadia.b@exemple.fr',tel:'07 77 88 99 00',mode:'liberal',statut:'contactee',
+   msg:'Je me déplace en fauteuil et j\'aurais besoin d\'aide pour mes rendez-vous médicaux, environ une fois par mois.',
+   x:{lien:'La personne elle-même',rappel:['Matin'],bPrenom:'Nadia',bAge:'51',situation:['Handicap moteur'],mdph:'Oui',protection:'Aucune',vie:'Seul ou seule',commune:'Commune de démonstration',pros:'Infirmière à domicile',aide:['Rendez-vous médicaux','Sorties, courses, transports'],demarches:'',freq:'Ponctuelle',heures:'',jours:['Lun','Mar','Mer','Jeu','Ven'],creneaux:['Matin','Après-midi'],debut:'Dans le mois',aides:['PCH'],source:'Bouche-à-oreille'}}
+ ];
+ return {clients:c,rdv:r,factures:f,msgs:m,demandes:q,seq:15,seqC:11};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.clients)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const cl=id=>S.clients.find(c=>c.id===id)||{nom:'Client supprimé',benef:'',mode:'liberal'};
+
+let toastT;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)};
+const dlg=$('#dlg');
+const openDlg=h=>{$('#dlg-in').innerHTML=h;dlg.showModal()};
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
+
+/* ---- Session ---- */
+let sess={pro:false,client:null};
+try{sess=JSON.parse(sessionStorage.getItem('educ-sess'))||sess}catch(e){}
+const saveSess=()=>{try{sessionStorage.setItem('educ-sess',JSON.stringify(sess))}catch(e){}};
+
+/* ---- Routage ---- */
+const views=['site','mentions','login','pro','client'];
+const show=v=>views.forEach(x=>$('#v-'+x).hidden=x!==v);
+let loginFor='pro';
+function route(){
+ const h=location.hash.slice(1);
+ if(h==='pro'){ if(sess.pro){show('pro');renderPro()}else{loginFor='pro';showLogin()} window.scrollTo(0,0);return}
+ if(h==='client'){ if(sess.client){show('client');renderCli()}else{loginFor='client';showLogin()} window.scrollTo(0,0);return}
+ if(h==='mentions'){show('mentions');window.scrollTo(0,0);return}
+ const wasHidden=$('#v-site').hidden;
+ show('site');
+ if(wasHidden){const t=h&&document.getElementById(h);t?t.scrollIntoView():window.scrollTo(0,0)}
+}
+function showLogin(){
+ show('login');
+ const isC=loginFor==='client';
+ $('#l-title').textContent=isC?'Espace client':'Espace professionnel';
+ $('#l-sub').textContent='Aperçu de démonstration : le mot de passe est « '+(isC?CONFIG.mdpClient:CONFIG.mdpPro)+' ».';
+ $('#l-client').hidden=!isC;
+ if(isC)$('#l-who').innerHTML=S.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
+ $('#l-pw').value='';$('#l-err').hidden=true;
+}
+$('#f-login').addEventListener('submit',e=>{
+ e.preventDefault();
+ const pw=$('#l-pw').value.trim();
+ if(loginFor==='pro'){if(pw!==CONFIG.mdpPro){$('#l-err').hidden=false;return}sess.pro=true}
+ else{if(pw!==CONFIG.mdpClient){$('#l-err').hidden=false;return}sess.client=$('#l-who').value}
+ saveSess();route();
+});
+$$('[data-out]').forEach(b=>b.addEventListener('click',()=>{sess={pro:false,client:null};saveSess();location.hash='accueil'}));
+window.addEventListener('hashchange',route);
+
+/* ---- Formulaire public ---- */
+const FC=$('#f-contact'),steps=[...FC.querySelectorAll('fieldset')];let st=0;
+function goStep(n){st=n;steps.forEach((f,i)=>f.hidden=i!==n);
+ $('#f-bar').style.width=((n+1)/steps.length*100)+'%';
+ $('#f-stepn').textContent='Étape '+(n+1)+' sur '+steps.length+' : '+steps[n].dataset.step;
+ $('#f-prev').hidden=n===0;$('#f-next').hidden=n===steps.length-1;$('#f-send').hidden=n!==steps.length-1;$('#f-err').hidden=true}
+function okStep(){let ok=true;steps[st].querySelectorAll('[required]').forEach(i=>{
+ const bad=i.type==='checkbox'?!i.checked:i.type==='email'?!/\S+@\S+\.\S+/.test(i.value):!i.value.trim();
+ i.classList.toggle('bad',bad);if(bad)ok=false});$('#f-err').hidden=ok;return ok}
+$('#f-next').addEventListener('click',()=>{if(okStep()){goStep(st+1);$('#contact').scrollIntoView()}});
+$('#f-prev').addEventListener('click',()=>goStep(st-1));
+goStep(0);
+FC.addEventListener('submit',e=>{
+ e.preventDefault();if(!okStep())return;
+ const fd=new FormData(FC),g=k=>(fd.get(k)||'').toString().trim(),ga=k=>fd.getAll(k).map(String);
+ const x={};['lien','bPrenom','bAge','mdph','protection','vie','commune','pros','demarches','freq','heures','debut','source'].forEach(k=>x[k]=g(k));
+ ['rappel','situation','aide','jours','creneaux','aides'].forEach(k=>x[k]=ga(k));
+ S.demandes.unshift({id:uid(),d:stamp(),nom:g('prenom')+' '+g('nom'),email:g('email'),tel:g('tel'),mode:g('mode'),msg:g('message'),statut:'nouvelle',x});
+ save();FC.reset();goStep(0);$('#f-ok').hidden=false;
+ steps.forEach(f=>f.hidden=true);$('.fnav').hidden=true;$('#f-stepn').textContent='Demande envoyée';$('#f-bar').style.width='100%';
+});
+
+/* ---- Espace pro ---- */
+let tab='apercu',weekOff=0,conv=null;
+$$('#v-pro [data-t]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.t;renderPro();window.scrollTo(0,0)}));
+const modeLbl=m=>m==='cesu'?'CESU':m==='liberal'?'Libéral':'À définir';
+const stLbl={nouvelle:['Nouvelle','new'],contactee:['Recontactée','warn'],acceptee:['Devenue cliente','ok'],refusee:['Classée','']};
+const fStat={brouillon:['Brouillon',''],envoyee:['Envoyée','warn'],payee:['Payée','ok'],attente:['À déclarer','warn'],declaree:['Déclarée','ok']};
+const tot=f=>f.lignes.reduce((a,l)=>a+l.q*l.p,0);
+const unread=()=>S.msgs.filter(m=>m.de==='client'&&!m.lu).length;
+const DEMO='<p class="demo">Données de démonstration, enregistrées seulement dans ce navigateur.</p>';
+
+function renderPro(){
+ $$('#v-pro [data-t]').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab));
+ const nd=S.demandes.filter(d=>d.statut==='nouvelle').length,nu=unread();
+ $('#b-dem').textContent=nd||'';$('#b-dem').hidden=!nd;
+ $('#b-msg').textContent=nu||'';$('#b-msg').hidden=!nu;
+ const M=$('#pro-main');
+ M.innerHTML=({apercu:pApercu,demandes:pDemandes,agenda:pAgenda,clients:pClients,factures:pFactures,messages:pMessages})[tab]();
+ if(tab==='messages'){const b=M.querySelector('.msgs');if(b)b.scrollTop=b.scrollHeight}
+}
+const X=d=>d.x||{};
+const list=a=>(a&&a.length)?a.join(', '):'';
+function reqCard(d,full){
+ const [l,c]=stLbl[d.statut],x=X(d);
+ const who=x.bPrenom?`${x.bPrenom}${x.bAge?', '+x.bAge+' ans':''}`:'';
+ return `<div class="req"><div class="h"><b>${esc(d.nom)}</b><span class="pill ${c}">${l}</span><span class="meta">${esc(fstamp(d.d))}</span></div>
+ <div class="meta">${esc([who&&'Pour '+who,list(x.aide),x.freq,modeLbl(d.mode)].filter(Boolean).join(' · '))}</div>
+ <div>${esc(d.msg.length>170&&!full?d.msg.slice(0,170)+'…':d.msg)}</div>
+ <div class="acts"><button class="sm ghost" data-act="voirdem" data-id="${esc(d.id)}">Demande complète</button>${d.statut!=='acceptee'?`<button class="sm" data-act="accept" data-id="${esc(d.id)}">Créer la fiche client</button>`:''}
+ ${d.statut==='nouvelle'?`<button class="sm ghost" data-act="contact" data-id="${esc(d.id)}">Marquer recontactée</button>`:''}
+ ${full&&d.statut!=='refusee'&&d.statut!=='acceptee'?`<button class="sm ghost" data-act="refuse" data-id="${esc(d.id)}">Classer</button>`:''}</div></div>`;
+}
+function viewDem(id){
+ const d=S.demandes.find(d=>d.id===id),x=X(d);
+ const dl=rows=>`<dl class="dl">${rows.filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>`;
+ openDlg(`<h2>Demande de ${esc(d.nom)}</h2><p class="demo">Reçue ${esc(fstamp(d.d))} par le formulaire du site</p>
+ <h3>Le demandeur</h3>${dl([['Nom',d.nom],['Lien',x.lien],['Téléphone',d.tel],['E-mail',d.email],['Rappeler plutôt',list(x.rappel)],['Nous a connue par',x.source]])}
+ <h3>La personne accompagnée</h3>${dl([['Prénom',x.bPrenom],['Âge',x.bAge?x.bAge+' ans':''],['Situation',list(x.situation)],['Notification MDPH',x.mdph],['Protection',x.protection],['Lieu de vie',x.vie],['Commune',x.commune],['Autres intervenants',x.pros]])}
+ <h3>Le besoin</h3>${dl([['Type d\'aide',list(x.aide)],['Démarches',x.demarches],['Fréquence',x.freq],['Heures par semaine',x.heures?x.heures+' h':''],['Jours possibles',list(x.jours)],['Moments',list(x.creneaux)],['Début souhaité',x.debut]])}
+ <h3>Financement</h3>${dl([['Règlement envisagé',modeLbl(d.mode)],['Aides perçues',list(x.aides)]])}
+ <h3>Message</h3><p>${esc(d.msg)}</p>
+ <div class="foot"><button class="ghost" data-close>Fermer</button>${d.statut!=='acceptee'?`<button data-dlgaccept="${esc(d.id)}">Créer la fiche client</button>`:''}</div>`);
+ const b=dlg.querySelector('[data-dlgaccept]');if(b)b.addEventListener('click',()=>{dlg.close();acceptDem(id)});
+}
+function acceptDem(id){const d=S.demandes.find(d=>d.id===id),x=X(d);
+ clientForm({nom:d.nom,email:d.email,tel:d.tel,mode:d.mode==='cesu'?'cesu':'liberal',benef:x.bPrenom?x.bPrenom+(x.bAge?', '+x.bAge+' ans':''):'',adresse:x.commune||''},id)}
+function evRow(r){const c=cl(r.c);return `<div class="ev ${c.mode==='cesu'?'cesu':''}"><b>${esc(r.h.replace(':','h'))} · ${esc(c.nom)}</b>${esc(r.o)}<br><span style="color:var(--mute)">${r.dur} h · ${esc(modeLbl(c.mode))}</span></div>`}
+function pApercu(){
+ const nd=S.demandes.filter(d=>d.statut==='nouvelle');
+ const t=iso(today),w=iso(addD(today,7));
+ const next=S.rdv.filter(r=>r.d>=t&&r.d<w).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h));
+ const imp=S.factures.filter(f=>f.statut==='envoyee'||f.statut==='attente');
+ const mk=today.getFullYear()+'-'+pad(today.getMonth()+1);
+ const hrs=S.rdv.filter(r=>r.d.startsWith(mk)).reduce((a,r)=>a+r.dur,0);
+ const ca=S.rdv.filter(r=>r.d.startsWith(mk)).reduce((a,r)=>a+r.dur*(cl(r.c).mode==='cesu'?CONFIG.tauxCesu:CONFIG.tauxLiberal),0);
+ const h=new Date().getHours();
+ return `<h1>${h<18?'Bonjour':'Bonsoir'} ${esc(CONFIG.prenom)}</h1>${DEMO}
+ <div class="kpis">
+  <div class="kpi hot"><b>${nd.length}</b><span>nouvelle${nd.length>1?'s':''} demande${nd.length>1?'s':''}</span></div>
+  <div class="kpi"><b>${next.length}</b><span>rendez-vous dans les 7 jours</span></div>
+  <div class="kpi"><b>${hrs} h</b><span>prévues ce mois-ci, soit ${eur(ca)}</span></div>
+  <div class="kpi"><b>${imp.length}</b><span>facture${imp.length>1?'s':''} ou relevé${imp.length>1?'s':''} en attente</span></div>
+ </div>
+ <div class="cols">
+  <div class="panel"><h2>Demandes reçues par le site <button class="sm ghost sp" data-go="demandes">Tout voir</button></h2>
+   ${nd.length?nd.map(d=>reqCard(d)).join(''):'<p class="empty">Aucune nouvelle demande. Elles arrivent ici dès qu\'un visiteur remplit le formulaire.</p>'}</div>
+  <div class="panel"><h2>Cette semaine <button class="sm ghost sp" data-go="agenda">Agenda</button></h2>
+   ${next.length?next.map(r=>`<div class="dayl">${esc(fdl(r.d))}</div>${evRow(r)}`).join(''):'<p class="empty">Rien de prévu.</p>'}</div>
+ </div>`;
+}
+function pDemandes(){
+ const o=['nouvelle','contactee','acceptee','refusee'];
+ const list=[...S.demandes].sort((a,b)=>o.indexOf(a.statut)-o.indexOf(b.statut)||b.d.localeCompare(a.d));
+ return `<h1>Demandes</h1>${DEMO}<div class="panel">${list.length?list.map(d=>reqCard(d,true)).join(''):'<p class="empty">Aucune demande pour le moment.</p>'}</div>`;
+}
+function pAgenda(){
+ const mon=addD(today,-((today.getDay()+6)%7)+weekOff*7);
+ const days=[...Array(7)].map((_,i)=>addD(mon,i));
+ const lab=`Semaine du ${mon.toLocaleDateString('fr-FR',{day:'numeric',month:'long'})}`;
+ return `<h1>Agenda</h1>${DEMO}
+ <div class="toolbar"><span class="lbl">${esc(lab)}</span><button class="sm ghost" data-wk="-1" aria-label="Semaine précédente">←</button><button class="sm ghost" data-wk="0">Aujourd'hui</button><button class="sm ghost" data-wk="1" aria-label="Semaine suivante">→</button><button class="sm" data-act="newrdv">Ajouter un rendez-vous</button></div>
+ <div class="week">${days.map(d=>{const k=iso(d);const ev=S.rdv.filter(r=>r.d===k).sort((a,b)=>a.h.localeCompare(b.h));
+  return `<div class="day ${k===iso(today)?'today':''}"><h4>${esc(d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric'}))}</h4>${ev.map(r=>evRow(r).replace('</div>',`<br><button data-act="delrdv" data-id="${esc(r.id)}">Supprimer</button></div>`)).join('')}</div>`}).join('')}</div>
+ <p class="demo" style="margin-top:14px">Trait bleu : libéral. Trait corail : CESU.</p>`;
+}
+function pClients(){
+ return `<h1>Clients</h1>${DEMO}<div class="toolbar"><span class="lbl">${S.clients.length} personnes accompagnées</span><button class="sm" data-act="newclient">Nouveau client</button></div>
+ <div class="panel scroll"><table class="stack"><thead><tr><th>Client</th><th>Personne accompagnée</th><th>Contact</th><th>Mode</th><th></th></tr></thead><tbody>
+ ${S.clients.map(c=>`<tr><td><b>${esc(c.nom)}</b><br><span style="color:var(--mute)">${esc(c.adresse)}</span></td><td>${esc(c.benef)}</td><td>${esc(c.email)}<br>${esc(c.tel)}</td><td><span class="pill">${esc(modeLbl(c.mode))}</span></td><td><button class="sm ghost" data-act="write" data-id="${esc(c.id)}">Écrire</button></td></tr>`).join('')}
+ </tbody></table></div>`;
+}
+function pFactures(){
+ const fs=[...S.factures].sort((a,b)=>b.d.localeCompare(a.d));
+ return `<h1>Factures et relevés CESU</h1>${DEMO}
+ <div class="toolbar"><span class="lbl">En libéral, une facture. En CESU, un relevé d'heures que le client déclare.</span><button class="sm" data-act="newfac">Préparer depuis l'agenda</button></div>
+ <div class="panel scroll"><table class="stack"><thead><tr><th>Numéro</th><th>Client</th><th>Période</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>
+ ${fs.map(f=>{const[l,c]=fStat[f.statut];return `<tr><td>${esc(f.num)}<br><span style="color:var(--mute)">${f.type==='cesu'?'Relevé CESU':'Facture'}</span></td><td>${esc(cl(f.c).nom)}</td><td>${esc(f.periode)}</td><td>${eur(tot(f))}</td><td><span class="pill ${c}">${l}</span></td>
+ <td style="white-space:nowrap"><button class="sm ghost" data-act="viewfac" data-id="${esc(f.id)}">Voir</button> ${f.statut==='brouillon'?`<button class="sm" data-act="sendfac" data-id="${esc(f.id)}">Envoyer</button>`:''}${f.statut==='envoyee'?`<button class="sm" data-act="paid" data-id="${esc(f.id)}">Payée</button>`:''}</td></tr>`}).join('')}
+ </tbody></table></div>`;
+}
+function chatBox(cid,me){
+ const ms=S.msgs.filter(m=>m.c===cid).sort((a,b)=>a.d.localeCompare(b.d));
+ return `<div class="thread"><div class="msgs">${ms.length?ms.map(m=>`<div class="m ${m.de===me?'me':''}">${esc(m.t)}<time>${esc(fstamp(m.d))}</time></div>`).join(''):'<p class="empty">Pas encore de message.</p>'}</div>
+ <form class="send" data-send="${esc(cid)}" data-me="${me}"><input name="t" aria-label="Votre message" placeholder="Écrire un message…" autocomplete="off"><button>Envoyer</button></form></div>`;
+}
+function pMessages(){
+ if(!conv)conv=S.clients[0]?.id;
+ S.msgs.forEach(m=>{if(m.c===conv&&m.de==='client')m.lu=true});save();
+ const last=cid=>S.msgs.filter(m=>m.c===cid).sort((a,b)=>b.d.localeCompare(a.d))[0];
+ setTimeout(()=>{$('#b-msg').textContent=unread()||'';$('#b-msg').hidden=!unread()});
+ return `<h1>Messages</h1>${DEMO}<div class="chat"><div class="convs">${S.clients.map(c=>{const l=last(c.id);const u=S.msgs.some(m=>m.c===c.id&&m.de==='client'&&!m.lu);
+  return `<button data-conv="${esc(c.id)}" aria-current="${c.id===conv}">${u?'<span class="pill new" style="float:right">Nouveau</span>':''}${esc(c.nom)}<small>${l?esc(l.t):'Aucun message'}</small></button>`}).join('')}</div>${conv?chatBox(conv,'pro'):''}</div>`;
+}
+
+/* actions pro */
+$('#pro-main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go){tab=b.dataset.go;renderPro();return}
+ if(b.dataset.wk!==undefined){weekOff=b.dataset.wk==='0'?0:weekOff+Number(b.dataset.wk);renderPro();return}
+ if(b.dataset.conv){conv=b.dataset.conv;renderPro();return}
+ const a=b.dataset.act,id=b.dataset.id;
+ if(a==='contact'){S.demandes.find(d=>d.id===id).statut='contactee';save();renderPro();toast('Demande marquée recontactée')}
+ if(a==='refuse'){S.demandes.find(d=>d.id===id).statut='refusee';save();renderPro()}
+ if(a==='accept')acceptDem(id);
+ if(a==='voirdem')viewDem(id);
+ if(a==='newclient')clientForm({});
+ if(a==='write'){conv=id;tab='messages';renderPro()}
+ if(a==='newrdv')rdvForm();
+ if(a==='delrdv'){S.rdv=S.rdv.filter(r=>r.id!==id);save();renderPro();toast('Rendez-vous supprimé')}
+ if(a==='newfac')facForm();
+ if(a==='viewfac')viewFac(id,true);
+ if(a==='sendfac'){const f=S.factures.find(f=>f.id===id);f.statut=f.type==='cesu'?'attente':'envoyee';S.msgs.push({id:uid(),c:f.c,de:'pro',t:(f.type==='cesu'?'Votre relevé d\'heures CESU ':'Votre facture ')+f.num+' est disponible dans votre espace client.',d:stamp(),lu:true});save();renderPro();toast('Envoyé dans l\'espace client')}
+ if(a==='paid'){S.factures.find(f=>f.id===id).statut='payee';save();renderPro();toast('Facture marquée payée')}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target;if(!f.dataset.send)return;e.preventDefault();
+ const t=f.t.value.trim();if(!t)return;
+ S.msgs.push({id:uid(),c:f.dataset.send,de:f.dataset.me,t,d:stamp(),lu:f.dataset.me==='client'?false:true});save();
+ f.dataset.me==='pro'?renderPro():renderCli();
+ const i=document.querySelector(`[data-send="${CSS.escape(f.dataset.send)}"] input`);if(i)i.focus();
+});
+
+function clientForm(v,fromReq){
+ openDlg(`<h2>${fromReq?'Créer la fiche client':'Nouveau client'}</h2><form id="fc">
+ <div class="row2"><label>Nom du client<input name="nom" required value="${esc(v.nom)}"></label><label>Personne accompagnée<input name="benef" value="${esc(v.benef)}" placeholder="Prénom, âge"></label></div>
+ <div class="row2"><label>E-mail<input name="email" type="email" value="${esc(v.email)}"></label><label>Téléphone<input name="tel" value="${esc(v.tel)}"></label></div>
+ <label>Adresse d'intervention<input name="adresse" value="${esc(v.adresse)}"></label>
+ <label>Mode de règlement<select name="mode"><option value="liberal" ${v.mode!=='cesu'?'selected':''}>Libéral (${CONFIG.tauxLiberal} €/h)</option><option value="cesu" ${v.mode==='cesu'?'selected':''}>CESU (${CONFIG.tauxCesu} €/h)</option></select></label>
+ <div class="foot"><button type="button" class="ghost" data-close>Annuler</button><button>Enregistrer</button></div></form>`);
+ $('#fc').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(!x.nom.trim())return;
+  S.clients.push({id:'c'+uid(),...x});if(fromReq)S.demandes.find(d=>d.id===fromReq).statut='acceptee';save();dlg.close();renderPro();toast('Fiche client créée, accès à l\'espace client ouvert')});
+}
+function rdvForm(){
+ openDlg(`<h2>Nouveau rendez-vous</h2><form id="fr">
+ <label>Client<select name="c">${S.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('')}</select></label>
+ <div class="row2"><label>Date<input type="date" name="d" required value="${iso(today)}"></label><label>Heure<input type="time" name="h" required value="09:00"></label></div>
+ <div class="row2"><label>Durée (heures)<input type="number" name="dur" min="0.5" step="0.5" value="2"></label><label>Objet<input name="o" placeholder="Ex. rendez-vous CAF"></label></div>
+ <div class="foot"><button type="button" class="ghost" data-close>Annuler</button><button>Ajouter</button></div></form>`);
+ $('#fr').addEventListener('submit',e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(!x.d)return;
+  S.rdv.push({id:uid(),c:x.c,d:x.d,h:x.h,dur:Number(x.dur)||1,o:x.o||'Accompagnement'});
+  const mon=addD(today,-((today.getDay()+6)%7));weekOff=Math.floor((parse(x.d)-mon)/(7*864e5));
+  save();dlg.close();renderPro();toast('Rendez-vous ajouté')});
+}
+function facForm(){
+ const pm=new Date(today.getFullYear(),today.getMonth()-1,1),cm=new Date(today.getFullYear(),today.getMonth(),1);
+ const opt=d=>`<option value="${d.getFullYear()}-${pad(d.getMonth()+1)}">${d.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</option>`;
+ openDlg(`<h2>Préparer une facture</h2><form id="ff">
+ <label>Client<select name="c">${S.clients.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)} (${esc(modeLbl(c.mode))})</option>`).join('')}</select></label>
+ <label>Mois<select name="m">${opt(cm)}${opt(pm)}</select></label>
+ <p class="demo" id="ff-h"></p>
+ <div class="row2"><label>Heures<input type="number" name="q" min="0" step="0.5"></label><label>Libellé<input name="t" value="Accompagnement éducatif à domicile"></label></div>
+ <div class="foot"><button type="button" class="ghost" data-close>Annuler</button><button>Créer le brouillon</button></div></form>`);
+ const F=$('#ff');
+ const upd=()=>{const c=cl(F.c.value);const h=S.rdv.filter(r=>r.c===F.c.value&&r.d.startsWith(F.m.value)).reduce((a,r)=>a+r.dur,0);F.q.value=h;
+  $('#ff-h').textContent=`${h} h trouvées dans l'agenda pour ce mois. ${c.mode==='cesu'?'Client en CESU : un relevé d\'heures sera créé à '+CONFIG.tauxCesu+' €/h.':'Client en libéral : facture à '+CONFIG.tauxLiberal+' €/h.'}`};
+ F.c.addEventListener('change',upd);F.m.addEventListener('change',upd);upd();
+ F.addEventListener('submit',e=>{e.preventDefault();const c=cl(F.c.value),cesu=c.mode==='cesu';const q=Number(F.q.value)||0;if(!q)return;
+  const [y,mo]=F.m.value.split('-').map(Number);
+  const n=cesu?'CESU-'+y+'-'+pad3(S.seqC++):y+'-'+pad3(S.seq++);
+  const f={id:uid(),num:n,c:F.c.value,d:iso(today),periode:new Date(y,mo-1,1).toLocaleDateString('fr-FR',{month:'long',year:'numeric'}),lignes:[{t:F.t.value||'Accompagnement',q,p:cesu?CONFIG.tauxCesu:CONFIG.tauxLiberal}],type:cesu?'cesu':'facture',statut:'brouillon'};
+  S.factures.push(f);save();renderPro();viewFac(f.id,true)});
+}
+const pad3=n=>String(n).padStart(3,'0');
+function viewFac(id,pro){
+ const f=S.factures.find(f=>f.id===id),c=cl(f.c),cesu=f.type==='cesu';
+ openDlg(`<div class="inv"><div class="hd"><div><h3>${cesu?'Relevé d\'heures CESU':'Facture'}</h3>N° ${esc(f.num)}<br>Le ${esc(fd(f.d))}<br>Période : ${esc(f.periode)}</div>
+ <div><b>${esc(fullName())}</b><br>Éducatrice spécialisée<br>${esc(CONFIG.adresse)}<br>${esc(CONFIG.siret)}</div></div>
+ <p><b>${esc(c.nom)}</b><br>${esc(c.adresse||'')}${c.benef?'<br>Personne accompagnée : '+esc(c.benef):''}</p>
+ <table><thead><tr><th>Prestation</th><th>Heures</th><th>Taux</th><th>Total</th></tr></thead><tbody>
+ ${f.lignes.map(l=>`<tr><td>${esc(l.t)}</td><td>${l.q}</td><td>${eur(l.p)}</td><td>${eur(l.q*l.p)}</td></tr>`).join('')}</tbody></table>
+ <div class="tot">${cesu?'Salaire net à déclarer : ':'Total : '}${eur(tot(f))}</div>
+ <p class="note">${cesu?'Ce relevé n\'est pas une facture. Merci de déclarer ces heures et ce salaire net sur cesu.urssaf.fr : l\'Urssaf prélève les cotisations et vous délivre l\'attestation fiscale.':'TVA non applicable, article 293 B du CGI (à confirmer selon le statut). Règlement à réception par virement ou chèque.'}</p></div>
+ <div class="foot"><button class="ghost" data-close>Fermer</button>${pro&&f.statut==='brouillon'?`<button data-sendnow="${esc(f.id)}">Envoyer au client</button>`:''}</div>`);
+ const s=dlg.querySelector('[data-sendnow]');
+ if(s)s.addEventListener('click',()=>{dlg.close();$('#pro-main').insertAdjacentHTML('beforeend',`<button hidden data-act="sendfac" data-id="${esc(f.id)}" id="tmpb"></button>`);$('#tmpb').click()});
+}
+
+/* ---- Espace client ---- */
+let ctab='accueil';
+$$('#v-client [data-c]').forEach(b=>b.addEventListener('click',()=>{ctab=b.dataset.c;renderCli();window.scrollTo(0,0)}));
+function renderCli(){
+ const c=S.clients.find(c=>c.id===sess.client);
+ if(!c){sess.client=null;saveSess();route();return}
+ $$('#v-client [data-c]').forEach(b=>b.setAttribute('aria-current',b.dataset.c===ctab));
+ const M=$('#cli-main'),t=iso(today);
+ const fs=S.factures.filter(f=>f.c===c.id&&f.statut!=='brouillon').sort((a,b)=>b.d.localeCompare(a.d));
+ const next=S.rdv.filter(r=>r.c===c.id&&r.d>=t).sort((a,b)=>(a.d+a.h).localeCompare(b.d+b.h)).slice(0,5);
+ const facT=`<div class="panel scroll"><table class="stack"><thead><tr><th>Document</th><th>Période</th><th>Montant</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${fs.map(f=>{const[l,k]=fStat[f.statut];return `<tr><td>${f.type==='cesu'?'Relevé CESU':'Facture'} ${esc(f.num)}</td><td>${esc(f.periode)}</td><td>${eur(tot(f))}</td><td><span class="pill ${k}">${l}</span></td><td><button class="sm ghost" data-vf="${esc(f.id)}">Voir</button></td></tr>`}).join('')||'<tr><td colspan="5" class="empty">Aucun document pour le moment.</td></tr>'}</tbody></table></div>`;
+ if(ctab==='accueil')M.innerHTML=`<h1>Bonjour, ${esc(c.nom)}</h1>${DEMO}
+  <div class="cols"><div class="panel"><h2>Prochains rendez-vous</h2>${next.length?next.map(r=>`<div class="dayl">${esc(fdl(r.d))}</div><div class="ev ${c.mode==='cesu'?'cesu':''}"><b>${esc(r.h.replace(':','h'))}, ${r.dur} h</b>${esc(r.o)}</div>`).join(''):'<p class="empty">Aucun rendez-vous prévu.</p>'}</div>
+  <div class="panel"><h2>En bref</h2><p>Personne accompagnée : <b>${esc(c.benef||'non précisé')}</b><br>Mode de règlement : <b>${esc(modeLbl(c.mode))}</b> (${c.mode==='cesu'?CONFIG.tauxCesu:CONFIG.tauxLiberal} €/h)</p>
+  <p>Une question, un changement d'horaire ? <button class="sm" data-cgo="messages">Écrire à ${esc(CONFIG.prenom)}</button></p></div></div>
+  <h2 style="font-size:24px">Derniers documents</h2>${facT}`;
+ if(ctab==='messages'){M.innerHTML=`<h1>Messages</h1>${DEMO}<div class="chat" style="grid-template-columns:1fr">${chatBox(c.id,'client')}</div>`;const b=M.querySelector('.msgs');b.scrollTop=b.scrollHeight}
+ if(ctab==='factures')M.innerHTML=`<h1>Mes factures et relevés</h1>${DEMO}${c.mode==='cesu'?'<p class="intro" style="font-size:16px">En CESU, chaque relevé indique les heures et le salaire net à déclarer sur cesu.urssaf.fr.</p>':''}${facT}`;
+}
+$('#cli-main').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.vf)viewFac(b.dataset.vf,false);
+ if(b.dataset.cgo){ctab=b.dataset.cgo;renderCli()}});
+
+route();
+try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+ $$('.svc,.price,.step,.who>div,.contact>*,.faq details').forEach(el=>{el.classList.add('rv');io.observe(el)})}catch(e){}
+}
+</script>
+</body>
+</html>
