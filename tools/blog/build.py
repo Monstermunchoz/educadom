@@ -5,7 +5,7 @@ import json, sys, os, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles import ARTICLES
 
-SITE_URL = "https://www.sophie-houriez.fr"   # À remplacer par le vrai nom de domaine
+SITE_URL = "https://educadom.vercel.app"   # À remplacer par le vrai nom de domaine
 NOM = "Sophie Houriez"
 METIER = "Éducatrice spécialisée libérale"
 SECTEUR = "Bagnols-sur-Cèze, Pont-Saint-Esprit, Orange, Nord Vaucluse et Gard rhodanien"
@@ -22,7 +22,7 @@ def fdate(d):
 def words(a):
     return len(re.sub("<[^>]+>", " ", a["corps"] + a["enbref"]).split())
 
-CSS = r""":root{color-scheme:light;--bg:#fff;--ink:#1f2340;--mute:#5b5f7a;--sun:#f6c945;--sunink:#1f2340;--coral:#d9482f;--tint:#eef0fb;--line:#dcdfee;--card:#fff}
+CSS = r""":root{color-scheme:light;--bg:#fff;--ink:#1f2340;--mute:#5b5f7a;--sun:#f6c945;--sunink:#1f2340;--coral:#c03a1f;--tint:#eef0fb;--line:#dcdfee;--card:#fff}
 :root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,7 @@ a{color:inherit}p{margin:0 0 1em}
 .logo{font-family:Fraunces,Georgia,serif;font-size:21px;text-decoration:none;margin-right:auto;line-height:1.1}
 .logo small{display:block;font:500 13px Inter,system-ui,sans-serif;opacity:.8}
 .top nav{display:flex;gap:18px;flex-wrap:wrap;font-weight:500;font-size:16px}.top nav a{text-decoration:none}.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-underline-offset:5px}
-@media(max-width:760px){.top nav .hide{display:none}}
+
 .btn{font:600 16px Inter,system-ui,sans-serif;border-radius:999px;padding:12px 22px;min-height:44px;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center}
 .head{background:var(--sun);color:var(--sunink);padding:40px 0 48px}
 .head p{font-size:19px;max-width:40em}
@@ -91,14 +91,28 @@ footer{text-align:center}footer .wrap{display:flex;flex-wrap:wrap;justify-conten
 footer{background:var(--tint);color:var(--ink)}footer .by{border-top-color:var(--line)!important}
 .cta{background:#fdf3cf;color:var(--ink)}.cta .btn{background:var(--ink);color:#fff}
 .plan.main{background:var(--sun);color:var(--sunink);border-color:var(--sun)}.tarifs div{background:var(--sun);color:var(--sunink)}
+.burger{display:none;background:transparent;border:0;color:var(--sunink);width:44px;height:44px;padding:0;border-radius:12px;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
+.burger i{display:block;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .2s}
+.top.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}.top.open .burger i:nth-child(2){opacity:0}.top.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.top nav .mob{display:none}
+@media(max-width:860px){.top .wrap{flex-wrap:nowrap;position:relative}.burger{display:flex}
+.top nav{position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--sun);padding:6px 20px 18px;box-shadow:0 20px 30px -20px rgba(20,22,42,.4);clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
+.top.open nav{clip-path:inset(0 0 -40px 0);visibility:visible}
+.top nav a{padding:13px 0;font-size:18px;border-bottom:1px solid color-mix(in srgb,var(--sunink) 15%,transparent)}.top nav a::after{display:none}
+.top nav .mob{display:block;border-bottom:0;font-weight:600}}
+@media(max-width:380px){.logo{font-size:18px}.logo small{font-size:12px}}
 """
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">'
+FONTS = '''<link rel="preload" href="{pre}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{pre}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6c945'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%231f2340'%3ESH%3C/text%3E%3C/svg%3E">
+<style>@font-face{{font-family:Fraunces;src:url({pre}fonts/fraunces.woff2) format("woff2");font-weight:500 600;font-display:swap}}@font-face{{font-family:Inter;src:url({pre}fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}}</style>'''
 
 def header(cur, pre="../", here=""):
     return f'''<header class="top"><div class="wrap">
 <a class="logo" href="{pre}index.html#accueil">{NOM}<small>{METIER}</small></a>
-<nav aria-label="Navigation principale"><a class="hide" href="{pre}index.html#accompagnements">Accompagnements</a><a class="hide" href="{pre}tarifs.html"{' aria-current="page"' if here=="tarifs" else ''}>Tarifs</a><a href="{pre}blog/index.html"{' aria-current="page"' if cur else ''}>Blog</a><a href="{pre}index.html#contact">Contact</a></nav>
+<nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}tarifs.html"{' aria-current="page"' if here=="tarifs" else ''}>Tarifs</a><a href="{pre}blog/index.html"{' aria-current="page"' if cur else ''}>Blog</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
+<button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
 </div></header>'''
 
 def footer(pre='../'): return f'''<footer><div class="wrap">
@@ -123,8 +137,12 @@ def page(title, desc, path, body, ld, cur=False, search="", pre="../", here=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{SITE_URL}/{path}">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Sophie Houriez, éducatrice spécialisée">
+<meta property="og:image" content="{SITE_URL}/img/sophie-760.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="geo.region" content="FR-30"><meta name="geo.placename" content="Bagnols-sur-Cèze">
-{FONTS}
+{FONTS.format(pre=pre)}
 <link rel="stylesheet" href="{pre}blog/blog.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
@@ -132,6 +150,7 @@ def page(title, desc, path, body, ld, cur=False, search="", pre="../", here=""):
 {header(cur, pre, here)}
 {body}
 {footer(pre)}
+<script>{{const t=document.querySelector('.top'),b=t.querySelector('.burger');b.addEventListener('click',()=>{{const o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')}})}}</script>
 </body>
 </html>'''
 
@@ -158,12 +177,12 @@ for i, a in enumerate(arts):
 {LOCAL}
 <section class="faq"><h2>Questions fréquentes</h2>{faq}</section>
 <div class="cta"><div><h2>Parlons de votre situation</h2><p>Premier échange gratuit. Réponse sous 48 heures.</p></div><a class="btn" href="../index.html#contact">Faire une demande</a></div>
-<p class="upd">Article publié le {fdate(a["date"])}. Les montants et règles cités sont ceux en vigueur à cette date (sources : service-public.fr, impots.gouv.fr, monparcourshandicap.gouv.fr).</p>
+<p class="upd">Article publié le {fdate(a["date"])}. Les montants et règles cités sont ceux en vigueur à cette date (sources : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F14202" rel="noopener">service-public.gouv.fr</a>, <a href="https://www.impots.gouv.fr/particulier/emploi-domicile" rel="noopener">impots.gouv.fr</a>, <a href="https://www.monparcourshandicap.gouv.fr/" rel="noopener">monparcourshandicap.gouv.fr</a>).</p>
 </article>
 <nav class="related" aria-label="À lire aussi"><h2>À lire aussi</h2><ul>{"".join(f'<li><a href="{x["slug"]}.html">{e(x["titre"])}</a></li>' for x in rel)}</ul></nav>'''
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "BlogPosting", "headline": a["titre"], "description": a["desc"], "datePublished": a["date"], "dateModified": a["date"],
-         "inLanguage": "fr-FR", "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": f"{SITE_URL}/{path}",
+         "inLanguage": "fr-FR", "image": SITE_URL + "/img/sophie-760.webp", "author": AUTHOR, "publisher": AUTHOR, "mainEntityOfPage": f"{SITE_URL}/{path}",
          "about": a["cat"], "abstract": a["enbref"], "wordCount": words(a)},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in a["faq"]]},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -185,7 +204,7 @@ body = f'''<section class="head"><div class="wrap">
 <div class="wrap"><div class="filters" role="group" aria-label="Filtrer par thème"><button aria-pressed="true" data-f="">Tous</button>{"".join(f'<button aria-pressed="false" data-f="{e(c)}">{e(c)}</button>' for c in cats)}</div>
 <div class="grid">{cards}</div></div>
 <script>{{const b=[...document.querySelectorAll('.filters button')],c=[...document.querySelectorAll('.card')];b.forEach(x=>x.addEventListener('click',()=>{{b.forEach(y=>y.setAttribute('aria-pressed',y===x));c.forEach(k=>k.hidden=x.dataset.f&&k.dataset.cat!==x.dataset.f)}}))}}</script>'''
-ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"Blog de {NOM}", "inLanguage": "fr-FR", "author": AUTHOR, "url": SITE_URL + "/blog/",
+ld = {"@context": "https://schema.org", "@type": "Blog", "name": f"Blog de {NOM}", "inLanguage": "fr-FR", "image": SITE_URL + "/img/sophie-760.webp", "author": AUTHOR, "url": SITE_URL + "/blog/",
       "blogPost": [{"@type": "BlogPosting", "headline": a["titre"], "url": f'{SITE_URL}/blog/{a["slug"]}.html', "datePublished": a["date"]} for a in arts]}
 open(os.path.join(out, "blog/index.html"), "w").write(page(f"Blog : handicap, autonomie et démarches | {NOM}",
     "Conseils d'une éducatrice spécialisée libérale du Gard rhodanien : aides PCH et AEEH, CESU, dossier MDPH, autonomie des adultes handicapés, répit des aidants.",

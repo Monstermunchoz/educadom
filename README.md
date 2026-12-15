@@ -34,7 +34,7 @@ python3 tools/blog/build.py .
 
 ## À personnaliser
 
-**Nom de domaine** : remplacer `https://www.sophie-houriez.fr` (provisoire) dans `tools/blog/build.py`, `index.html` et `llms.txt`, puis régénérer.
+**Nom de domaine** : le site est configuré pour `https://educadom.vercel.app`. Pour un autre domaine, le remplacer dans `tools/blog/build.py`, `index.html` et `llms.txt`, puis régénérer.
 
 En haut du script d'`index.html`, l'objet `CONFIG` : nom, secteur, téléphone, e-mail, SIRET, adresse, tarifs. La photo de Sophie est dans `img/sophie.jpg` (recadrée et retouchée).
 

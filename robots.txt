@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.sophie-houriez.fr/sitemap.xml
+Sitemap: https://educadom.vercel.app/sitemap.xml
