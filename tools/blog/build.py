@@ -149,6 +149,9 @@ footer{background:var(--tint);color:var(--ink)}footer a{text-decoration:none}foo
 .burger{border:0;cursor:pointer;align-items:center;justify-content:center}
 .top nav a[aria-current]{color:var(--brand)}
 .top .wrap{max-width:1200px;padding:0 clamp(18px,4vw,32px)}
+.logo .ava{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--brand-l)}
+.logo{display:flex;align-items:center;gap:12px}
+@media(max-width:380px){.logo .ava{width:40px;height:40px}.logo{gap:10px}}
 .top nav a{font-size:15px;font-weight:500}
 @media(max-width:940px){.top nav a{font:600 26px Outfit,sans-serif}.top nav .mob{font:600 18px Inter,sans-serif}}
 @media(min-width:941px){.top nav a[aria-current]{background:var(--brand-l)}}
@@ -162,7 +165,7 @@ FONTS = '''<link rel="preload" href="{pre}fonts/outfit.woff2" as="font" type="fo
 def header(cur, pre="../", here=""):
     cu=lambda x:' aria-current="page"' if x else ''
     return f'''<header class="top"><div class="wrap">
-<a class="logo" href="{pre}index.html#accueil"><span><b>{NOM}</b><small>{METIER}</small></span></a>
+<a class="logo" href="{pre}index.html#accueil"><img class="ava" src="{pre}img/sophie-avatar.webp" width="46" height="46" alt=""><span><b>{NOM}</b><small>{METIER}</small></span></a>
 <nav aria-label="Navigation principale" id="mnav"><a href="{pre}index.html#accompagnements">Accompagnements</a><a href="{pre}index.html#qui">Qui suis-je</a><a href="{pre}tarifs.html"{cu(here=="tarifs")}>Tarifs</a><a href="{pre}blog/index.html"{cu(cur)}>Blog</a><a href="{pre}index.html#faq">Questions</a><a href="{pre}index.html#contact">Contact</a><a class="mob" href="{pre}index.html#client">Espace client</a></nav>
 <div class="acc"><a class="btn alt" href="{pre}index.html#client">Espace client</a></div>
 <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>

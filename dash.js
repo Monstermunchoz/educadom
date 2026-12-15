@@ -75,7 +75,7 @@ function shell(root,kind,items){
  const mini=localStorage.getItem('educ-side')==='1';
  root.classList.toggle('mini',mini);
  root.innerHTML=`<aside class="side" aria-label="${kind==='pro'?'Menu professionnel':'Menu client'}">
-  <div class="sh"><span class="nm"><b>${kind==='pro'?esc(fullName()):'Espace client'}</b><small>${kind==='pro'?'Tableau de bord':esc(fullName())}</small></span>
+  <div class="sh"><img class="ava" src="img/sophie-avatar.webp" width="40" height="40" alt=""><span class="nm"><b>${kind==='pro'?esc(fullName()):'Espace client'}</b><small>${kind==='pro'?'Tableau de bord':esc(fullName())}</small></span>
   <button class="tog" type="button" aria-label="Replier le menu">${ic.chev}</button></div>
   <nav>${items.map(([k,l,i,b])=>`<button class="it" type="button" data-t="${k}">${ic[i]}<span class="lb">${l}</span>${b?`<span class="badge" id="b-${k}" hidden></span>`:''}</button>`).join('')}</nav>
   <div class="bottom"><div class="sep"></div>

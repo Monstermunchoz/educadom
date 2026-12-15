@@ -277,3 +277,6 @@ dialog.dlg.big{max-width:min(1180px,96vw)}
 .hero2 .act button:hover{background:var(--brand-l)!important;color:var(--brand)!important}
 button.ghost:hover{background:#fff!important}
 button.danger:hover{background:var(--peach-l)!important}
+
+.side .ava{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--brand-l)}
+.side .sh{padding-left:6px}
